@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'; style-src 'self' 'sha256-fjH+5nm7wU1r46a/3hssjFBeicYLRc75Lazjn4XidMA='; script-src 'sha256-GEY0r2vRRprEvICkmTMSbrnskiimPAGnYFwGU8PqQ24='">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="same-origin">
+<title>Página indisponível | Achei Barato</title>
+<link rel="stylesheet" href="/estilo.css">
+<style>*{box-sizing:border-box}
+body{margin:0;background:#f4f5f8;color:#1e2140;font:1rem/1.5 system-ui,sans-serif}
+.wrap{max-width:640px;margin:auto;padding:0 16px}
+.top{position:static}
+.top .wrap{min-height:64px}
+.home,.offer-link,.results a{display:flex;align-items:center;min-height:48px;
+    font-weight:700;text-underline-offset:.2em;color:#1e2140}
+.home{font-size:.92rem}
+main.wrap{padding-block:clamp(20px,6vh,56px) 0}
+.intro,.panel{border:1px solid #d8dde8;border-radius:14px;background:white;
+    padding:clamp(16px,4vw,28px);box-shadow:0 3px 8px #1e214009}
+.intro{border-left:5px solid #1e2140}
+h1{font-size:clamp(1.45rem,5vw,2rem);line-height:1.15;letter-spacing:-.03em;
+    margin:0;font-weight:800;text-wrap:balance}
+p{margin:10px 0;color:#525870}
+.offer-link{background:#ffd43b;border:2px solid #1e2140;border-radius:9px;
+    box-shadow:2px 2px 0 #1e2140;text-decoration:none;justify-content:center;
+    gap:12px;margin-top:20px;padding:10px 14px;text-align:center}
+.offer-link:hover{background:#ffe478}
+.panel{margin-top:14px}
+label{display:block;font-size:1.08rem;font-weight:700;margin-bottom:10px}
+input{font:inherit;font-size:1rem;width:100%;background:white;color:#1e2140;
+    border:2px solid #1e2140;border-radius:8px;min-height:48px;padding:10px 12px}
+#status{font-size:.92rem;margin:10px 0 0}
+.results{margin:0;list-style:none;padding:0}
+.results li{margin-top:8px;border-top:1px solid #d8dde8}
+.results a{padding:12px 0 4px;line-height:1.4;text-decoration:none;
+    overflow-wrap:anywhere;justify-content:space-between;gap:12px}
+.results a:after{content:'›';font-size:1.45rem}
+.results a:hover{text-decoration:underline}
+footer.wrap{padding-block:12px 32px;color:#525870;font-size:.85rem;
+    margin-top:12px;background:transparent;border-top:none}
+a:focus-visible,input:focus-visible{outline:3px solid #1e2140;outline-offset:4px}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/" class="brand">Achei <span>Barato</span></a>
+  <a href="/" class="home">Início</a>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <h1 id="title">Não encontramos esta página</h1>
+    <p>A vitrine muda todos os dias. Veja os produtos que baixaram de preço ou busque pelo nome.</p>
+    <a class="offer-link" href="/baixou-hoje.html">Ver ofertas de hoje
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+    </a>
+  </section>
+  <section id="search" class="panel" hidden role="search" aria-label="Pesquisar na vitrine">
+    <label for="query">O que você procura?</label>
+    <input id="query" type="search" placeholder="Ex. ventilador ou sandália"
+           maxlength="80" autocomplete="off" enterkeyhint="search" aria-controls="results"
+           aria-describedby="status">
+    <p id="status" role="status">Digite pelo menos 3 letras.</p>
+    <ul id="results" class="results"></ul>
+  </section>
+  <noscript><a class="home" href="/#q">Ir à vitrine</a></noscript>
+</main>
+<footer class="wrap">
+  <p>Confira o preço e a disponibilidade na loja antes de comprar.</p>
+  <p>Publicidade. Podemos receber comissão por compras feitas pelos links da vitrine, sem custo extra para você.</p>
+</footer>
+<script>(() => {
+  'use strict';
+  const get = id => document.getElementById(id);
+  const old = /^\/p\/(\d{1,20})\.html$/.exec(location.pathname);
+  if (old) {
+    get('title').textContent = 'Não encontramos esta oferta';
+    document.title = 'Oferta indisponível | Achei Barato';
+  }
+
+  // As mesmas etiquetas de canal da vitrine. Não repassar parâmetros arbitrários.
+  const valid = value => typeof value === 'string' && /^[a-z0-9]{1,12}$/.test(value);
+  const tags = new URLSearchParams(location.search).getAll('c');
+  let channel = tags.length === 1 && valid(tags[0]) ? tags[0] : '';
+  if (!tags.length && document.referrer) {
+    try {
+      const ref = new URL(document.referrer);
+      if (ref.protocol === 'https:') {
+        if (/(^|\.)instagram\.com$/.test(ref.hostname)) channel = 'ig';
+        if (/(^|\.)(t\.me|telegram\.me|telegram\.org)$/.test(ref.hostname)) channel = 'tg';
+      }
+    } catch {}
+  }
+  try {
+    const prior = sessionStorage.getItem('canal');
+    if (channel) sessionStorage.setItem('canal', channel);
+    else if (!tags.length && valid(prior)) channel = prior;
+  } catch {} // Em navegação restrita, a URL ainda carrega o canal.
+  const suffix = channel ? '?c=' + channel : '';
+  const local = path => path + suffix;
+  for (const link of document.querySelectorAll('a[href]')) {
+    link.href = local(link.pathname) + link.hash;
+  }
+
+  const field = get('query'), status = get('status'), list = get('results');
+  const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let catalog, loading = false, timer;
+  function show() {
+    list.replaceChildren();
+    const query = fold(field.value.trim());
+    if (query.length < 3) {
+      status.textContent = 'Digite pelo menos 3 letras.';
+      return;
+    }
+    if (!catalog) {
+      status.textContent = 'Consultando a vitrine…';
+      if (!loading) load();
+      return;
+    }
+    const terms = query.split(/\s+/);
+    const exact = catalog.filter(item => item.name.includes(query));
+    const hits = exact.length ? exact
+      : catalog.filter(item => terms.every(term => item.name.includes(term)));
+    status.textContent = hits.length === 0 ? 'Não encontramos esse produto. Tente outra palavra.'
+      : hits.length === 1 ? '1 produto encontrado.'
+      : hits.length > 10 ? 'Exibindo 10 de ' + hits.length + ' produtos. Refine a busca.'
+      : hits.length + ' produtos encontrados.';
+    for (const item of hits.slice(0, 10)) {
+      const li = document.createElement('li'), link = document.createElement('a');
+      link.href = local('/p/' + item.id + '.html');
+      link.textContent = item.title;
+      li.append(link);
+      list.append(li);
+    }
+  }
+
+  async function load() {
+    loading = true;
+    const controller = new AbortController();
+    const stop = setTimeout(() => controller.abort(), 7000);
+    try {
+      const response = await fetch('/busca.json', {
+        mode: 'same-origin', credentials: 'omit', redirect: 'error',
+        cache: 'no-store', signal: controller.signal
+      });
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (!Array.isArray(data)) throw Error();
+      const seen = new Set(old ? [old[1]] : []);
+      const items = [];
+      for (const item of data) {
+        if (!item || typeof item.id !== 'string' || !/^[1-9]\d{0,19}$/.test(item.id)
+            || typeof item.t !== 'string' || !item.t.trim() || seen.has(item.id)) continue;
+        const title = item.t.trim().slice(0, 220);
+        items.push({id: item.id, title, name: fold(title)});
+        seen.add(item.id);
+      }
+      catalog = items;
+      show(); // Usa o que ainda está digitado, não a consulta antiga.
+    } catch {
+      if (field.value.trim().length >= 3) {
+        status.textContent = 'A busca está indisponível. Veja as ofertas acima ou tente novamente.';
+      }
+    } finally {
+      clearTimeout(stop);
+      loading = false;
+    }
+  }
+
+  field.addEventListener('input', () => {
+    clearTimeout(timer);
+    list.replaceChildren();
+    timer = setTimeout(show, 180);
+  });
+  get('search').hidden = false;
+})();</script>
+</body>
+</html>
