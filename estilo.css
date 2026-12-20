@@ -15,7 +15,10 @@ font-size:1.22rem;font-variation-settings:var(--wide);text-decoration:none;lette
 border-radius:3px 6px 6px 3px;position:relative;box-shadow:2px 2px 0 var(--ink)}
 .brand span::before{content:"";position:absolute;left:5px;top:50%;width:4px;height:4px;
 margin-top:-2px;border-radius:50%;background:var(--ink)}
-.nav{display:flex;flex-wrap:wrap;gap:6px;font-size:.86rem}
+#r[hidden]{display:none}
+.top .nav{flex:1 1 32rem;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:thin;padding:4px}
+.top .nav a{white-space:nowrap;flex:none}
+.nav{display:flex;flex-wrap:nowrap;gap:6px;font-size:.86rem}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 11px;
 border-radius:8px;text-decoration:none;font-weight:600;color:var(--ink);
 background:var(--paper);border:1px solid var(--line)}
