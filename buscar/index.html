@@ -1,0 +1,119 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buscar produtos | Achei Barato</title><meta name="robots" content="noindex,follow"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='12' width='56' height='40' rx='8' fill='%23ffd43b' stroke='%231e2140' stroke-width='4'/%3E%3Ccircle cx='14' cy='32' r='4' fill='%231e2140'/%3E%3Ctext x='37' y='39' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='22' fill='%231e2140'%3ER$%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"><link rel="stylesheet" href="https://acheibaratohoje.com.br/estilo.css"><style>
+.marca{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.marca small{color:var(--muted);font-size:.8rem}
+.hero-box{position:relative}
+.hero-box img{position:absolute;top:6px;right:14px;width:58px;height:58px;object-fit:contain}
+.hero-box h1{padding-right:60px;min-height:36px;display:flex;align-items:center}
+@media(max-width:368px){.top .wrap{gap:0}.marca{gap:6px}.brand{font-size:1rem}.marca small{font-size:.72rem}.hero-box h1{font-size:1.1rem}}
+.search input{min-width:0;width:100%}
+.hero h1{max-width:none}
+#info{margin:12px 0 0;min-height:1.4em;color:var(--ink)}
+#r .t{-webkit-line-clamp:4;overflow-wrap:anywhere}
+#r .price{font-weight:800;margin-top:auto}
+#r .card-cta{margin-top:0}
+#r .ph img{object-fit:contain}
+@media(max-width:375px){#r{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}}
+#more{display:block;margin:20px auto;background:var(--tag);color:var(--ink);font:inherit;font-weight:700;padding:12px 24px;border:2px solid var(--ink);border-radius:10px}
+#more[hidden]{display:none}
+</style></head><body><header class="top"><div class="wrap"><div class="marca"><a class="brand" href="https://acheibaratohoje.com.br/">Achei <span>Barato</span></a><small>Publicidade</small></div>
+<a class="more" href="/baixou-hoje.html">Baixou hoje</a></div></header>
+<main class="wrap"><section class="hero"><div class="hero-box">
+<img src="/tamandua-busca.webp" alt="" onerror="this.hidden=true"><h1>Buscar na vitrine</h1><form class="search" role="search" action="/buscar/"><input id="q" name="q" maxlength="100" type="search" autocomplete="off" placeholder="Busque um produto, marca ou categoria" aria-label="Buscar produto"></form>
+<p id="info" role="status" aria-live="polite">Digite pelo menos 3 letras para buscar.</p>
+<noscript>Ative o JavaScript para filtrar ou <a href="/">visite a vitrine</a>.</noscript>
+</div></section><ul id="r" class="grid" hidden></ul>
+<button id="more" type="button" hidden>Mostrar mais</button></main><footer><div class="wrap"><p class="footer-brand"><strong>Achei Barato</strong>: curadoria independente de ofertas da Shopee com preço conferido todo dia.</p><p class="disclosure">#publicidade Este site participa do programa de afiliados da Shopee. Podemos receber comissão por compras feitas pelos links, sem custo extra para você.</p></div></footer>
+<script>
+(() => {
+'use strict';
+const el=id=>document.getElementById(id);
+const q=el('q'), r=el('r'), more=el('more'), info=el('info');
+const params=new URLSearchParams(location.search);
+const channel=params.get('c')||'';
+const valid=/^[a-z0-9]{1,12}$/.test(channel);
+if(valid){
+  try{sessionStorage.setItem('canal',channel)}catch{}
+  for(const a of document.querySelectorAll('header a')){
+    const url=new URL(a.href);url.searchParams.set('c',channel);a.href=url.href;
+  }
+}
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+let catalog,revision=0,hits=[],shown=0;
+async function load(){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  try{
+    const response=await fetch('/busca.json',{signal:controller.signal,cache:'no-cache',credentials:'omit',redirect:'error'});
+    if(!response.ok)throw Error();
+    const data=await response.json();
+    if(!Array.isArray(data))throw Error();
+    const seen=new Set();
+    const d=data.filter(o=>{
+      if(!o||typeof o.t!=='string'||!o.t.trim()||!/^[1-9][0-9]{0,19}$/.test(o.id)||seen.has(o.id))return false;
+      seen.add(o.id);return true;
+    }).map(({id,t,categoria,i,p,guia})=>({id,t,categoria:typeof categoria==='string'?categoria:'',i,p,guia}));
+    if(!d.length)throw Error();
+    for(const o of d){if(o.txt)continue;
+ o.title=norm(o.t);
+ o.txt=o.title+' '+norm(o.categoria||'')+(o.id==='55568492536'?' escova escovas escovinha escovinhas desentupir ducha mini furinhos limpeza desentupidor tamandua':'');}
+
+    return d;
+  }finally{clearTimeout(timeout)}
+}
+function span(cls,txt){
+  const node=document.createElement('span');node.className=cls;node.textContent=txt;return node;
+}
+function card(o){
+  const li=document.createElement('li'),a=document.createElement('a');
+  li.className='tile';
+  const url=new URL('/p/'+o.id+'.html',location.origin);
+  if(valid)url.searchParams.set('c',channel);
+  a.href=url.href;
+  const ph=span('ph',''),cb=span('card-body','');
+  if(typeof o.i==='string'&&(/^https:\/\/cf\.shopee\.com\.br\/file\/[a-zA-Z0-9_-]+$/.test(o.i)||o.i==='/tamandua-busca.webp')){
+    const im=document.createElement('img');im.loading='lazy';im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>im.dataset.err=1;im.src=o.i;ph.append(im);
+  }
+  cb.append(span('cat',o.categoria),span('t',o.t));
+  if(o.p){if(String(o.p).startsWith('R$'))cb.append(span('cat','Preço de referência'));cb.append(span('price',o.p))}
+  cb.append(span('card-cta',o.guia?'Ver guia':'Ver detalhes'));
+  a.append(ph,cb);li.append(a);return li;
+}
+function next(){
+  const end=Math.min(shown+24,hits.length);
+  for(;shown<end;shown++)r.append(card(hits[shown]));
+  more.hidden=shown>=hits.length;
+}
+async function run(){
+  const token=++revision;
+  r.hidden=true;more.hidden=true;r.replaceChildren();shown=0;
+  const t=norm(q.value);
+  const words=t.split(' ').filter(k=>!['para','de','da','do','dos','das','em','no','na','e'].includes(k));
+  if(t.length<3||!words.length){info.textContent='Digite pelo menos 3 letras do produto.';return}
+  info.textContent='Buscando na vitrine…';
+  try{
+    const d=await (catalog ||= load());
+    if(token!==revision)return;
+    const rank=o=>o.id==='55568492536'&&words.some(w=>w.startsWith('escov')||w==='chuveiro')?3:Number(o.title.includes(t));
+    hits=d.filter(o=>words.every(w=>o.txt.includes(w))).sort((a,b)=>rank(b)-rank(a));
+    if(!hits.length){info.textContent='Nenhum resultado. Tente usar menos palavras.';return}
+    info.textContent=hits.length===1?'1 resultado':hits.length+' resultados';
+    r.hidden=false;next();
+  }catch{
+    if(token!==revision)return;
+    catalog=null;
+    info.textContent='A busca não carregou. Tente novamente pelo teclado ou volte à vitrine.';
+  }
+}
+function change(){
+  const u=new URL(location.href);
+  if(q.value.trim())u.searchParams.set('q',q.value.trim());else u.searchParams.delete('q');
+  try{history.replaceState(null,'',u)}catch{}
+  run();
+}
+q.addEventListener('input',change);
+q.form.addEventListener('submit',e=>{e.preventDefault();q.blur();change()});
+more.addEventListener('click',next);
+q.value=(params.get('q')||'').trim().slice(0,100);
+run();
+})();
+</script></body></html>
