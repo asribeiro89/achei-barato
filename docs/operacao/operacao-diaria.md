@@ -56,3 +56,10 @@ Verificar o perfil antes de seguir. Feita a verificação, seguir sem pedir auto
 Registrar quantas contas foram descartadas pelo filtro em cada rodada.
 - Git em todos os repositórios: atualizar sempre que necessário sem consultar Anderson, incluindo commit, push, merge e deploy. Antes de mudança relevante, deixar rollback claro, branch, tag ou commit anterior identificado, para voltar se preciso.
 - Rota definida por Anderson em 24/12/2026: só a tarefa de seguir contas vai pelo app no celular em segundo plano, porque o follow pelo conector gera cartão de permissão sem permitir sempre. Todas as demais tarefas, publicações, métricas e registros, vão pelos conectores.
+
+## Ritmo seguro da rotina de seguir, ajustado em 24/12/2026
+- Rampa: até 25 contas por dia na primeira semana, até 35 na segunda e até 50 só a partir da terceira, se não houver bloqueio nem aviso do Instagram e o retorno de seguidores for positivo na revisão de segunda.
+- Dividir a rodada em dois blocos no dia, manhã e tarde, com pausas irregulares entre follows, nunca em rajada nem ritmo de relógio.
+- Parar no primeiro aviso, limite ou verificação da plataforma e retomar no dia seguinte com metade do teto.
+- Se houver bloqueio de ação duas vezes, pausar a rotina por 7 dias e reavaliar.
+- Acompanhar a proporção seguidas e seguidores na revisão semanal. Se as seguidas passarem de 4 vezes os seguidores sem retorno, reduzir o teto pela metade.

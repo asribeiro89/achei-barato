@@ -42,3 +42,10 @@ Verificar o perfil antes de seguir. Feita a verificação, seguir sem pedir auto
 - Perfil estrangeiro sem relação com o Brasil.
 - Conta inativa há mais de 30 dias.
 Registrar quantas contas foram descartadas pelo filtro em cada rodada.
+
+## Ritmo seguro da rotina de seguir, ajustado em 24/12/2026
+- Rampa: até 25 contas por dia na primeira semana, até 35 na segunda e até 50 só a partir da terceira, se não houver bloqueio nem aviso do Instagram e o retorno de seguidores for positivo na revisão de segunda.
+- Dividir a rodada em dois blocos no dia, manhã e tarde, com pausas irregulares entre follows, nunca em rajada nem ritmo de relógio.
+- Parar no primeiro aviso, limite ou verificação da plataforma e retomar no dia seguinte com metade do teto.
+- Se houver bloqueio de ação duas vezes, pausar a rotina por 7 dias e reavaliar.
+- Acompanhar a proporção seguidas e seguidores na revisão semanal. Se as seguidas passarem de 4 vezes os seguidores sem retorno, reduzir o teto pela metade.
