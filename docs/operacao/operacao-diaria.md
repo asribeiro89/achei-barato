@@ -38,3 +38,19 @@ Leia também `docs/operacao/plano-crescimento.md`. Aplicar em toda janela:
 ## Autonomia, definida por Anderson em 24/12/2026
 - Publicações do Achei Barato não precisam de autorização prévia de Anderson. Produzir, publicar nos horários, verificar, registrar e reportar.
 - Alterações no Git do projeto têm permissão permanente, sem pedir autorização a cada mudança. Manter o esqueleto replicável em docs/operacao/, sem segredos nem IDs privados, e sem editar à mão o HTML e o JSON gerados pelo Achei motor.
+
+## Filtro de contas para seguir, definido por Anderson em 24/12/2026
+Verificar o perfil antes de seguir. Feita a verificação, seguir sem pedir autorização. Na dúvida, não seguir. Não seguir conta com qualquer um destes sinais:
+- Conteúdo sexual ou sensual, nudez, OnlyFans ou similar, link adulto na bio.
+- Apostas, cassino, jogo do bicho, rifa ou sorteio pago.
+- Golpe, pirâmide, renda fácil, cripto ou investimento milagroso.
+- Venda de seguidores, robô ou automação de engajamento.
+- Drogas, armas ou qualquer atividade ilícita.
+- Discurso de ódio, extremismo ou apologia à violência.
+- Perfil fake, sem foto, sem posts, recém-criado ou com cara de robô.
+- Spam, corrente ou divulgação repetida.
+- Loja ou perfil comercial do mesmo ramo.
+- Menor de idade aparente.
+- Perfil estrangeiro sem relação com o Brasil.
+- Conta inativa há mais de 30 dias.
+Registrar quantas contas foram descartadas pelo filtro em cada rodada.
