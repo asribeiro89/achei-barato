@@ -71,3 +71,10 @@ Leia `docs/operacao/plano-vendas.md`. Seguidor é meio, venda é fim.
 - Priorizar produto com intenção de compra em que medida, voltagem e frete travam a decisão.
 - Registrar o funil na planilha: alcance, visitas, toques no link, cliques na Shopee por origem, pedidos e comissão validada.
 - Vitrine desatualizada ou aprovação Shopee pendente entram como bloqueio no relatório do dia até resolver.
+
+## Pacote aprovado por data, regra de 24/12/2026
+- Se existir `docs/operacao/AAAA-MM-DD/pecas.md` da data aprovado por Anderson, cada janela usa exatamente as peças, arquivos, legendas, enquete e links desse pacote, sem produzir outras e sem duplicar.
+- Feed e Reels do pacote são agendados nativamente quando a plataforma permite. Nesse caso a tarefa diária da janela só verifica no horário, publica o Story e registra, sem reagendar.
+- Stories e WhatsApp saem pelas tarefas diárias nos horários, com verificação no destino e registro na planilha após cada publicação.
+- Sem pacote aprovado da data, a janela produz normalmente seguindo este manual.
+- Automação diária não pode depender do celular, definido por Anderson em 24/12/2026. Publicações IG e FB, planilha, métricas, motor da vitrine e Git rodam por conectores e tarefas do Muse. Exceções temporárias registradas: seguir contas pelo app, porque o conector limita e gera cartão, e canal de WhatsApp, porque ainda não há conector de canal. Migrar cada exceção assim que houver rota sem celular e registrar a migração.
