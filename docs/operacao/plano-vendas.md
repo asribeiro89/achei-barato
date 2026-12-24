@@ -20,3 +20,7 @@ Descoberta no Reel e no carrossel, visita ao perfil, toque no link da bio ou fig
 ## Bloqueios a resolver
 - Atualização diária da vitrine pelo Achei motor, parada desde 20/12.
 - Comprovação da aprovação comercial da Shopee para liberar link comercial no WhatsApp e preço nas peças com segurança.
+
+## Investigação dos bloqueios em 24/12/2026
+- Vitrine: site no ar com 49 achados no Baixou Hoje, mas lote de ofertas parado desde 20/12/2026, último commit de ofertas do Achei motor em 20/12 e sem pasta .github no repo, ou seja, sem GitHub Actions. O gerador não foi encontrado nos repositórios de asribeiro89, inclusive arca-commerce, que é outro núcleo de afiliados em regime shadow, nem nos arquivos locais nem no Drive. Ele vive fora do Git, provavelmente em tarefa externa ou máquina local, e parou junto com a cota do ChatGPT. Falta Anderson apontar onde o motor roda ou autorizar reconstruir o gerador no Git para a vitrine voltar a atualizar todo dia.
+- Shopee Afiliados: conta a.s.ribeiro ativa e aprovada no app, painel Criadores & Afiliados com performance de 23/12/2026, campanhas e renda, comissões a receber R$ 0,00 e sem pendência de pagamento exibida. Pendência encontrada: banner pedindo verificar as redes sociais para compartilhar produtos com a audiência. O banner não respondeu ao toque em segundo plano, então a verificação das redes continua pendente e deve ser concluída no app ou no affiliate.shopee.com.br cadastrando Instagram, Facebook e o site.
