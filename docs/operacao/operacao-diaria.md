@@ -63,3 +63,11 @@ Registrar quantas contas foram descartadas pelo filtro em cada rodada.
 - Parar no primeiro aviso, limite ou verificação da plataforma e retomar no dia seguinte com metade do teto.
 - Se houver bloqueio de ação duas vezes, pausar a rotina por 7 dias e reavaliar.
 - Acompanhar a proporção seguidas e seguidores na revisão semanal. Se as seguidas passarem de 4 vezes os seguidores sem retorno, reduzir o teto pela metade.
+
+## Vendas, objetivo definido por Anderson em 24/12/2026
+Leia `docs/operacao/plano-vendas.md`. Seguidor é meio, venda é fim.
+- Antes da janela das 20h, verificar se a vitrine está atualizada e se a oferta do dia tem preço, frete e prazo conferidos. Baixou Hoje só com queda real.
+- Cada peça termina em um único passo de compra: figurinha VER MODELOS para a busca do produto, legenda chamando para o primeiro link da bio, Facebook com link clicável.
+- Priorizar produto com intenção de compra em que medida, voltagem e frete travam a decisão.
+- Registrar o funil na planilha: alcance, visitas, toques no link, cliques na Shopee por origem, pedidos e comissão validada.
+- Vitrine desatualizada ou aprovação Shopee pendente entram como bloqueio no relatório do dia até resolver.
