@@ -1,0 +1,20 @@
+# Achei Barato — plano de crescimento de seguidores
+
+Base em 24/12/2026: Instagram @__achei__barato__ com 22 seguidores, 127 contas seguidas, 8 posts. Planilha: 10 seguidores em 18/12, visualizações de 4 a 13 por dia, visitas ao perfil de 1 a 5, zero toques no link, salvamentos e compartilhamentos nas leituras disponíveis. WhatsApp com 0 seguidores. Vitrine do site sem atualização de ofertas desde 20/12/2026.
+
+## Diagnóstico
+- A bio promete queda de preço, mas o conteúdo não anuncia preço e a vitrine está desatualizada. Quem chega não encontra a promessa cumprida e não segue.
+- Stories falam com quem já segue. Descoberta vem de Reel e carrossel compartilhável, que hoje têm alcance mínimo.
+- Sem salvamentos e compartilhamentos, o algoritmo não distribui. Falta gancho nos 2 primeiros segundos e motivo para salvar ou enviar para alguém.
+- Seguir 127 contas com 22 seguidores passa imagem de conta nova pedindo retorno. Não seguir em massa.
+
+## Plano
+1. Consertar a promessa: atualizar a vitrine e voltar a publicar oferta com preço verificado no quadro Baixou Hoje. Sem isso, crescimento orgânico fica travado.
+2. Reel de descoberta diário às 12h com gancho de problema real na abertura, texto grande na tela, Tamanduá demonstrando e fechamento com motivo para seguir: amanhã tem outra conferência.
+3. Carrossel salvável terça e quinta: guia com checklist final, chamada para salvar e enviar para quem vai comprar.
+4. Séries fixas com nome e capa padrão: O Tamanduá Investigou, Vale Cada Centavo, Baixou Hoje. Destaques no perfil por série.
+5. Perfil pronto para converter visita em seguidor: 3 posts fixados, o que é, melhor guia e como usar a vitrine.
+6. Distribuição cruzada: Story na conta pessoal do Anderson apontando para o Achei Barato 2x por semana, convite do canal de WhatsApp nos Stories e link do canal na bio do Facebook.
+7. Testes semanais já previstos na planilha, um por semana, medindo alcance de não seguidores, salvamentos, compartilhamentos, visitas e saldo de seguidores. Repetir o formato vencedor.
+8. Responder comentários e enquetes no mesmo dia, sem automação de engajamento e sem seguir contas em massa.
+9. Meta de leitura: sair de dezenas para centenas de visualizações por Reel em 30 dias e saldo positivo de seguidores toda semana. Revisar com dados da aba Crescimento toda segunda.

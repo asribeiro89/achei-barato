@@ -1,0 +1,35 @@
+# Achei Barato — operação diária pelo Muse
+
+Anderson determinou em 24/12/2026 que o Muse assume as publicações diárias do Achei Barato e que as tarefas equivalentes do ChatGPT sejam removidas. Não use o ChatGPT para publicar nem recrie tarefas nele.
+
+## Fontes obrigatórias antes de cada janela
+- os prompts históricos arquivados fora do Git para Instagram e Facebook.
+- os prompts históricos arquivados fora do Git, só como referência do WhatsApp. Pinterest foi removido do projeto por Anderson em 24/12/2026: não produzir, não publicar e não registrar Pin.
+- o exemplo aprovado de 24/12/2026 arquivado fora do Git, como referência de formato, links e figurinha.
+- Memória atual e planilha de controle privada, fora do Git, abas Execuções e Canais, para antirrepetição de 14 dias e duplicidade.
+
+## Grade diária, horário de Brasília
+- 10h Instagram + Facebook: Story Você Escolhe, com enquete nativa quando disponível.
+- 12h Instagram + Facebook: Reel curto Achados que Você Não Conhecia, 12 a 16 segundos, + Story Vale Cada Centavo com link.
+- 16h Instagram + Facebook: Story O Tamanduá Investigou.
+- 18h30 WhatsApp: no máximo 1 peça original. Pinterest fora do projeto desde 24/12/2026.
+- 20h Instagram + Facebook: peça de feed Baixou Hoje, Reel ou carrossel, carrossel priorizado terça e quinta, + Story com link.
+- Recuperação apenas da janela imediatamente anterior às 11h, 13h, 17h e 21h. Sem acumular atraso, sem peça extra, sem repor janela vencida.
+
+## Regras que nunca quebram
+- Tamanduá 3D em todas as fotos e lâminas, sem exceção: chapéu amarelo sem faixa, camiseta amarela, jardineira azul-marinho, focinho livre e demonstrando a dica. Nada cobrindo o focinho.
+- Só a palavra Publicidade na peça comercial. Sem hashtags, sem frase de comissão, sem preço sem oferta verificada na vitrine atual. Sem oferta verificada, dica educativa ou demonstração do site.
+- Story com figurinha nativa VER MODELOS centralizada a 68% da altura, destino busca do Achei Barato com a pesquisa do produto da publicação. Facebook com link equivalente fb90. Nunca link direto de loja.
+- WhatsApp sem link comercial enquanto a aprovação comercial da Shopee não estiver comprovada; só dica educativa original.
+- Celular sempre em segundo plano, nunca abrir app na tela física. Confirmar conta e destino antes de publicar. Envio incerto nunca repetir: verificar no destino.
+- Sem DMs, comentários, respostas, gastos, compras, contratos ou seguir contas.
+- Verificar cada publicação no destino, registrar na planilha e reportar a Anderson nesta conversa com links ou pendências reais. Se algo bloquear, registrar o bloqueio e avisar, sem inventar publicação ou registro.
+
+## Crescimento de seguidores, aprovado por Anderson em 24/12/2026
+Leia também `docs/operacao/plano-crescimento.md`. Aplicar em toda janela:
+- Reel das 12h é a peça de descoberta: gancho de problema real nos 2 primeiros segundos, texto grande na tela, Tamanduá demonstrando e fechamento com motivo para seguir amanhã.
+- Carrossel de terça e quinta é guia salvável com checklist final e chamada para salvar e enviar para quem vai comprar.
+- Séries fixas com nome na peça: Você Escolhe, Achados que Você Não Conhecia, Vale Cada Centavo, O Tamanduá Investigou e Baixou Hoje.
+- Preço só com oferta verificada e vitrine atual. Se a vitrine estiver desatualizada, registrar o bloqueio no relatório do dia, porque a promessa da bio é queda de preço.
+- Um teste por semana conforme aba Crescimento da planilha, sem trocar várias variáveis ao mesmo tempo. Medir alcance de não seguidores, salvamentos, compartilhamentos, visitas ao perfil, toques no link e saldo de seguidores.
+- Nada de seguir contas em massa nem automação de engajamento. Responder comentários e enquetes no mesmo dia quando houver.
