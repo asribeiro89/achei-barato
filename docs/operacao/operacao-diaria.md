@@ -3,9 +3,9 @@
 Anderson determinou em 24/12/2026 que o Muse assume as publicações diárias do Achei Barato e que as tarefas equivalentes do ChatGPT sejam removidas. Não use o ChatGPT para publicar nem recrie tarefas nele.
 
 ## Fontes obrigatórias antes de cada janela
-- os prompts históricos arquivados fora do Git para Instagram e Facebook.
-- os prompts históricos arquivados fora do Git, só como referência do WhatsApp. Pinterest foi removido do projeto por Anderson em 24/12/2026: não produzir, não publicar e não registrar Pin.
-- o exemplo aprovado de 24/12/2026 arquivado fora do Git, como referência de formato, links e figurinha.
+- `docs/operacao/tarefa-gpt-instagram-facebook.md` para Instagram e Facebook.
+- `docs/operacao/tarefa-gpt-whatsapp-pinterest.md` só como referência histórica do WhatsApp. Pinterest foi removido do projeto por Anderson em 24/12/2026: não produzir, não publicar e não registrar Pin.
+- `docs/operacao/2026-12-24/pecas.md` como exemplo aprovado de formato, links e figurinha.
 - Memória atual e planilha de controle privada, fora do Git, abas Execuções e Canais, para antirrepetição de 14 dias e duplicidade.
 
 ## Grade diária, horário de Brasília
@@ -32,4 +32,5 @@ Leia também `docs/operacao/plano-crescimento.md`. Aplicar em toda janela:
 - Séries fixas com nome na peça: Você Escolhe, Achados que Você Não Conhecia, Vale Cada Centavo, O Tamanduá Investigou e Baixou Hoje.
 - Preço só com oferta verificada e vitrine atual. Se a vitrine estiver desatualizada, registrar o bloqueio no relatório do dia, porque a promessa da bio é queda de preço.
 - Um teste por semana conforme aba Crescimento da planilha, sem trocar várias variáveis ao mesmo tempo. Medir alcance de não seguidores, salvamentos, compartilhamentos, visitas ao perfil, toques no link e saldo de seguidores.
-- Nada de seguir contas em massa nem automação de engajamento. Responder comentários e enquetes no mesmo dia quando houver.
+- Seguir novos usuários todo dia conforme a rotina abaixo, sem massa nem automação. Responder comentários e enquetes no mesmo dia quando houver.
+- O esqueleto replicável do projeto fica no Git, em `asribeiro89/achei-barato`, pasta `docs/operacao/`. Toda mudança de grade, canal, regra ou plano de crescimento deve ser replicada lá no mesmo dia, sem segredos nem IDs privados. HTML e JSON do site continuam gerados pelo Achei motor, nunca editados à mão.
