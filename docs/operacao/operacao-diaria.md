@@ -55,3 +55,4 @@ Verificar o perfil antes de seguir. Feita a verificação, seguir sem pedir auto
 - Conta inativa há mais de 30 dias.
 Registrar quantas contas foram descartadas pelo filtro em cada rodada.
 - Git em todos os repositórios: atualizar sempre que necessário sem consultar Anderson, incluindo commit, push, merge e deploy. Antes de mudança relevante, deixar rollback claro, branch, tag ou commit anterior identificado, para voltar se preciso.
+- Rota definida por Anderson em 24/12/2026: só a tarefa de seguir contas vai pelo app no celular em segundo plano, porque o follow pelo conector gera cartão de permissão sem permitir sempre. Todas as demais tarefas, publicações, métricas e registros, vão pelos conectores.
