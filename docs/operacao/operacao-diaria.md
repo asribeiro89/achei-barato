@@ -34,3 +34,7 @@ Leia também `docs/operacao/plano-crescimento.md`. Aplicar em toda janela:
 - Um teste por semana conforme aba Crescimento da planilha, sem trocar várias variáveis ao mesmo tempo. Medir alcance de não seguidores, salvamentos, compartilhamentos, visitas ao perfil, toques no link e saldo de seguidores.
 - Seguir novos usuários todo dia conforme a rotina abaixo, sem massa nem automação. Responder comentários e enquetes no mesmo dia quando houver.
 - O esqueleto replicável do projeto fica no Git, em `asribeiro89/achei-barato`, pasta `docs/operacao/`. Toda mudança de grade, canal, regra ou plano de crescimento deve ser replicada lá no mesmo dia, sem segredos nem IDs privados. HTML e JSON do site continuam gerados pelo Achei motor, nunca editados à mão.
+
+## Autonomia, definida por Anderson em 24/12/2026
+- Publicações do Achei Barato não precisam de autorização prévia de Anderson. Produzir, publicar nos horários, verificar, registrar e reportar.
+- Alterações no Git do projeto têm permissão permanente, sem pedir autorização a cada mudança. Manter o esqueleto replicável em docs/operacao/, sem segredos nem IDs privados, e sem editar à mão o HTML e o JSON gerados pelo Achei motor.
