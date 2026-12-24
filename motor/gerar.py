@@ -6,10 +6,17 @@ Alimentação: editar motor/ofertas.json com ofertas verificadas no dia
 (preço, preço anterior, imagem, categoria, título, id da página p/<id>.html
 e verificado_em). Nunca inventar preço: sem verificação, manter a data antiga.
 O mascote Tamanduá vem do estilo.css (hero e marca); nunca remover esse bloco ao regenerar.
+Trava: antes de escrever qualquer arquivo, motor/validar_tamandua.py confere o
+bloco no estilo.css, os assets e a referência na página gerada. Se algo sumiu,
+o motor falha alto e não publica nada.
 """
 import html
 import json
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import validar_tamandua
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 DADOS = json.loads((RAIZ / "motor" / "ofertas.json").read_text(encoding="utf-8"))
@@ -60,6 +67,8 @@ def card(o: dict) -> str:
 
 
 def main() -> None:
+    # Trava do mascote, parte 1: CSS e assets íntegros antes de gerar.
+    validar_tamandua.exigir(RAIZ)
     nav = "".join(
         f'<a href="{SITE}/{href}"{" aria-current=page" if href == "baixou-hoje.html" else ""}>{nome}</a>'
         for href, nome in NAV
@@ -67,6 +76,9 @@ def main() -> None:
     cards = "".join(card(o) for o in OFERTAS)
     pagina = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Baixou hoje | Achei Barato</title><meta name="description" content="Baixou hoje: {len(OFERTAS)} achados da Shopee com preço anotado todo dia no Achei Barato."><meta property="og:site_name" content="Achei Barato"><meta property="og:type" content="website"><meta property="og:title" content="Baixou hoje | Achei Barato"><meta property="og:description" content="Baixou hoje: {len(OFERTAS)} achados da Shopee com preço anotado todo dia no Achei Barato."><meta property="og:url" content="{SITE}/baixou-hoje.html"><link rel="canonical" href="{SITE}/baixou-hoje.html"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"><link rel="stylesheet" href="{SITE}/estilo.css?v=20261224-tamandua"></head><body><header class="top"><div class="wrap"><a class="brand" href="{SITE}/">Achei <span>Barato</span></a><nav class="nav" aria-label="Seções">{nav}</nav></div></header><main class="wrap"><section class="hero hero-compact"><div class="hero-box"><h1>Baixou hoje</h1><p>{len(OFERTAS)} achados, com preço anotado todo dia. Atualizado em {ATUALIZADO}.</p></div></section><ul class="grid">{cards}</ul></main></body></html>
 """
+    # Trava do mascote, parte 2: a página gerada precisa referenciar o
+    # estilo.css com marca/hero. Só escreve depois de validar.
+    validar_tamandua.exigir(RAIZ, pagina_gerada=pagina)
     (RAIZ / "baixou-hoje.html").write_text(pagina, encoding="utf-8")
     print(f"baixou-hoje.html gerado com {len(OFERTAS)} ofertas, atualizado_em={ATUALIZADO}")
 
