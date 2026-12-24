@@ -25,3 +25,4 @@ Base em 24/12/2026: Instagram @__achei__barato__ com 22 seguidores, 127 contas s
 - Sem seguir e deixar de seguir em ciclo para forçar retorno. Quem não seguir de volta continua seguido se o conteúdo for relevante para o nicho.
 - Registrar quantidade seguida, total de contas seguidas e saldo de seguidores na aba Crescimento, para medir se a rotina traz retorno.
 - Se o Instagram limitar a ação ou pedir verificação, parar no dia e registrar, sem insistir.
+- Facebook: aplicar o equivalente viável na Página Acheibaratohoje. Página segue Páginas, não pessoas, então seguir Páginas do nicho e convidar quem interagiu com a Página quando a ferramenta permitir, com a mesma curadoria e teto de 50 por dia.
