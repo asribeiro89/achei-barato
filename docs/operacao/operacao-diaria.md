@@ -54,3 +54,4 @@ Verificar o perfil antes de seguir. Feita a verificação, seguir sem pedir auto
 - Perfil estrangeiro sem relação com o Brasil.
 - Conta inativa há mais de 30 dias.
 Registrar quantas contas foram descartadas pelo filtro em cada rodada.
+- Git em todos os repositórios: atualizar sempre que necessário sem consultar Anderson, incluindo commit, push, merge e deploy. Antes de mudança relevante, deixar rollback claro, branch, tag ou commit anterior identificado, para voltar se preciso.
