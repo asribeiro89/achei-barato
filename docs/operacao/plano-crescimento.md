@@ -16,12 +16,12 @@ Base em 24/12/2026: Instagram @__achei__barato__ com 22 seguidores, 127 contas s
 5. Perfil pronto para converter visita em seguidor: 3 posts fixados, o que é, melhor guia e como usar a vitrine.
 6. Distribuição cruzada: Story na conta pessoal do Anderson apontando para o Achei Barato 2x por semana, convite do canal de WhatsApp nos Stories e link do canal na bio do Facebook.
 7. Testes semanais já previstos na planilha, um por semana, medindo alcance de não seguidores, salvamentos, compartilhamentos, visitas e saldo de seguidores. Repetir o formato vencedor.
-8. Seguir até 15 contas novas e relevantes do nicho todo dia, com curadoria, sem massa e sem ciclo de seguir e deixar de seguir. Responder comentários e enquetes no mesmo dia.
+8. Seguir até 50 contas por dia de quem segue os perfis do nicho, com curadoria e sem ciclo de seguir e deixar de seguir. Responder comentários e enquetes no mesmo dia.
 9. Meta de leitura: sair de dezenas para centenas de visualizações por Reel em 30 dias e saldo positivo de seguidores toda semana. Revisar com dados da aba Crescimento toda segunda.
 
 ## Seguir novos usuários todo dia, aprovado por Anderson em 24/12/2026
-- Rotina diária às 9h30 no Instagram @__achei__barato__: seguir até 15 contas novas e relevantes do nicho, casa, eletrodomésticos, calçados, ofertas e vida prática, priorizando contas ativas brasileiras de porte parecido e quem interage com perfis do nicho.
-- Curadoria antes de seguir: perfil real, ativo nos últimos 30 dias, sem spam e sem conteúdo impróprio. Nada de seguir em massa, lista comprada ou robô.
+- Rotina diária às 9h30 no Instagram @__achei__barato__: seguir até 50 contas por dia de quem segue os perfis do nicho, casa, eletrodomésticos, calçados, ofertas e vida prática. A premissa, definida por Anderson em 24/12/2026: quem já segue esse nicho tem chance de seguir o Achei Barato também. Não são os perfis do nicho em si, são os seguidores deles.
+- Curadoria antes de seguir: perfil real e brasileiro, ativo, sem spam, sem conteúdo impróprio e sem ser loja ou perfil comercial do mesmo ramo. Nada de lista comprada ou robô.
 - Sem seguir e deixar de seguir em ciclo para forçar retorno. Quem não seguir de volta continua seguido se o conteúdo for relevante para o nicho.
 - Registrar quantidade seguida, total de contas seguidas e saldo de seguidores na aba Crescimento, para medir se a rotina traz retorno.
 - Se o Instagram limitar a ação ou pedir verificação, parar no dia e registrar, sem insistir.
