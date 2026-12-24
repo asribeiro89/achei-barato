@@ -15,3 +15,4 @@ Gerador replicável da vitrine, reconstruído no Git em 24/12/2026 depois que o 
 
 ## Fonte de ofertas
 A API automática da Shopee exige credencial que não está no Git. Enquanto isso, a alimentação é o arquivo versionado, preenchido na verificação diária das ofertas. Se uma credencial oficial for disponibilizada fora do Git, o motor pode ganhar um coletor sem mudar o formato do JSON.
+- Trava do mascote: `motor/validar_tamandua.py` confere o bloco Tamanduá da vitrine no `estilo.css`, os assets `tamandua.webp` e `tamandua-busca.webp` e a referência ao CSS na home e no Baixou Hoje. O `gerar.py` roda essa validação antes de escrever qualquer arquivo e falha alto, sem publicar, se algo sumiu. O mesmo check roda no CI em `.github/workflows/tamandua.yml` a cada push na main e PR, incluindo regenerar a vitrine e revalidar. Origem: regenerações de 19 e 20/12/2026 sobrescreveram o `estilo.css` e apagaram o mascote.

@@ -1,0 +1,21 @@
+name: Trava do Tamanduá
+
+# Se o mascote sumir do estilo.css, dos assets ou das páginas, este
+# check falha no push e no PR. A mesma validação roda dentro do
+# motor/gerar.py antes de escrever o baixou-hoje.html.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tamandua:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar mascote no site
+        run: python3 motor/validar_tamandua.py
+      - name: Regenerar vitrine e revalidar
+        run: |
+          python3 motor/gerar.py
+          python3 motor/validar_tamandua.py
