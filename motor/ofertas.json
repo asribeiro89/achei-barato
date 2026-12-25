@@ -1,6 +1,6 @@
 {
- "atualizado_em": "2026-12-24",
- "nota": "Preços do lote de 20/12/2026. Reverificar antes de anunciar como oferta do dia.",
+ "atualizado_em": "2026-12-25",
+ "nota": "Reverificação parcial em 2026-12-25: 20 ofertas conferidas na página direta da Shopee (sem link comissionado); 14 mantidas/atualizadas com verificado_em 2026-12-25, 6 removidas por alta de preço ou indisponibilidade; demais mantidas com verificado_em 2026-12-20, aguardando reverificação. Preço usado: valor com outros métodos de pagamento (o principal exibido costuma ser Pix).",
  "ofertas": [
   {
    "id": "18097379276",
@@ -9,38 +9,18 @@
    "preco": "79,90",
    "preco_anterior": "112,90",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh0hsyxe6y2oe6",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "18097658809",
-   "titulo": "Bota Feminina Lumiss Over The Knee Salto Alto Grosso Cano Longo Stretch Elástico Confortável",
-   "categoria": "Calçados femininos",
-   "preco": "123,40",
-   "preco_anterior": "139,09",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820m5-mlnwltxdkk5h9e",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "18498028355",
    "titulo": "Aspirador de Pó Vertical Portátil Limpeza Uso Domestico Sucção Forte 14000PA 127V Idali Life",
    "categoria": "Eletrodomésticos",
-   "preco": "139,96",
+   "preco": "134,99",
    "preco_anterior": "149,99",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820l6-mwvjls6czzsz6a",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "18499670005",
-   "titulo": "Bota Feminina Lumiss Montaria Rasteira Cano Baixo Strass",
-   "categoria": "Calçados femininos",
-   "preco": "86,94",
-   "preco_anterior": "109,90",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820l4-mlnnm9nplrly79",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "18675458838",
@@ -49,8 +29,8 @@
    "preco": "114,90",
    "preco_anterior": "119,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b4-munyvr5b4u0x86",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "18899868699",
@@ -59,28 +39,18 @@
    "preco": "159,50",
    "preco_anterior": "179,80",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820m7-mqlxg2gjvvgi02",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "19399897302",
    "titulo": "Geladeira Degelo Seco 263 Litros Consul - CRA30MB",
    "categoria": "Eletrodomésticos",
-   "preco": "1.889,00",
+   "preco": "1.851,91",
    "preco_anterior": "1.902,88",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-82590-mv0s6ukml1c92f",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "19599586751",
-   "titulo": "Chinelo Babuche Feminino Kin Boaonda Ortopédica Palmilha Removível Esporão Fascite",
-   "categoria": "Calçados femininos",
-   "preco": "69,73",
-   "preco_anterior": "80,27",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820mg-mqj22jgoz3eoed",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "19999723740",
@@ -89,18 +59,8 @@
    "preco": "259,90",
    "preco_anterior": "289,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8257u-muw5ifnvu0ax6c",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "21098023153",
-   "titulo": "Bota Feminina Lumiss Camurça Suede Cano Alto Enrugado Salto Bloco Baixo Slouchy",
-   "categoria": "Calçados femininos",
-   "preco": "136,84",
-   "preco_anterior": "139,90",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820md-mo5g6nijc2rk04",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "21175431905",
@@ -109,18 +69,8 @@
    "preco": "109,90",
    "preco_anterior": "119,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b7-mudih3v3nmdkf1",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "21197690424",
-   "titulo": "Chaleira Jarra Elétrica 110V ou 220V 1.8 Litros Inox Prateada",
-   "categoria": "Eletrodomésticos",
-   "preco": "39,99",
-   "preco_anterior": "43,99",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lg-mqfmutp6p53522",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "21198328735",
@@ -129,8 +79,8 @@
    "preco": "3.299,00",
    "preco_anterior": "3.402,00",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-82596-mv0s6w3x5eyq53",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "21222815442",
@@ -139,8 +89,8 @@
    "preco": "59,90",
    "preco_anterior": "89,90",
    "imagem": "https://cf.shopee.com.br/file/e05f1437ba32bbf3dc5b73d82abd0a51",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "21897622666",
@@ -149,8 +99,8 @@
    "preco": "269,10",
    "preco_anterior": "299,00",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lrh7gznjv3tw9b",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "22195041792",
@@ -209,8 +159,8 @@
    "preco": "1.955,44",
    "preco_anterior": "2.151,09",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823ps-moobpaxang995c",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "22994539387",
@@ -249,8 +199,8 @@
    "preco": "129,90",
    "preco_anterior": "159,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258n-muupujvfxqmhb9",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "23294549994",
@@ -279,16 +229,6 @@
    "preco": "102,55",
    "preco_anterior": "129,90",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lq-mlm70bx3sikl69",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "23598154745",
-   "titulo": "Umidificador de Ar Ultrassônico 1,5 Litros Bivolt Silencioso com Difusor e Luz Noturna",
-   "categoria": "Eletrodomésticos",
-   "preco": "92,99",
-   "preco_anterior": "94,99",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mftzlccapc794a",
    "verificado_em": "2026-12-20",
    "fonte": "lote anterior do Achei motor, aguardando reverificação"
   },
@@ -389,8 +329,8 @@
    "preco": "197,90",
    "preco_anterior": "224,90",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lg-mnzm3xugrzepd3",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "49651354061",
@@ -419,8 +359,8 @@
    "preco": "66,99",
    "preco_anterior": "69,99",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-820nu-mneaim9zad4y9e",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-25",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
    "id": "58223191529",
