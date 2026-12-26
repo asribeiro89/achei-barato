@@ -2,8 +2,7 @@
 .marca{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .marca small{color:var(--muted);font-size:.8rem}
 .hero-box{position:relative}
-.hero-box img{position:absolute;top:6px;right:14px;width:58px;height:58px;object-fit:contain}
-.hero-box h1{padding-right:60px;min-height:36px;display:flex;align-items:center}
+/* Mascote do hero: somente via estilo.css (.hero-box::after). Nao embutir <img> do Tamandua nesta pagina: duplica o mascote. */
 @media(max-width:368px){.top .wrap{gap:0}.marca{gap:6px}.brand{font-size:1rem}.marca small{font-size:.72rem}.hero-box h1{font-size:1.1rem}}
 .search input{min-width:0;width:100%}
 .hero h1{max-width:none}
@@ -18,7 +17,7 @@
 </style></head><body><header class="top"><div class="wrap"><div class="marca"><a class="brand" href="https://acheibaratohoje.com.br/">Achei <span>Barato</span></a><small>Publicidade</small></div>
 <a class="more" href="/baixou-hoje.html">Baixou hoje</a></div></header>
 <main class="wrap"><section class="hero"><div class="hero-box">
-<img src="/tamandua-busca.webp" alt="" onerror="this.hidden=true"><h1>Buscar na vitrine</h1><form class="search" role="search" action="/buscar/"><input id="q" name="q" maxlength="100" type="search" autocomplete="off" placeholder="Busque um produto, marca ou categoria" aria-label="Buscar produto"></form>
+<h1>Buscar na vitrine</h1><form class="search" role="search" action="/buscar/"><input id="q" name="q" maxlength="100" type="search" autocomplete="off" placeholder="Busque um produto, marca ou categoria" aria-label="Buscar produto"></form>
 <p id="info" role="status" aria-live="polite">Digite pelo menos 3 letras para buscar.</p>
 <noscript>Ative o JavaScript para filtrar ou <a href="/">visite a vitrine</a>.</noscript>
 </div></section><ul id="r" class="grid" hidden></ul>
