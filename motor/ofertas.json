@@ -1,6 +1,6 @@
 {
- "atualizado_em": "2026-12-25",
- "nota": "Reverificação parcial em 2026-12-25: 20 ofertas conferidas na página direta da Shopee (sem link comissionado); 14 mantidas/atualizadas com verificado_em 2026-12-25, 6 removidas por alta de preço ou indisponibilidade; demais mantidas com verificado_em 2026-12-20, aguardando reverificação. Preço usado: valor com outros métodos de pagamento (o principal exibido costuma ser Pix).",
+ "atualizado_em": "2026-12-26",
+ "nota": "Reverificação em 2026-12-26: 29 ofertas restantes do lote de 2026-12-20 conferidas na página direta da Shopee (sem link comissionado); 20 mantidas/atualizadas com verificado_em 2026-12-26, 9 removidas (8 por preço igual ou acima do preço anterior, sem queda real, e 1 por vendedor de férias: 58260653317); 14 ofertas verificadas em 2026-12-25 mantidas. Preço usado: valor com outros métodos de pagamento (o principal exibido costuma ser Pix).",
  "ofertas": [
   {
    "id": "18097379276",
@@ -106,11 +106,11 @@
    "id": "22195041792",
    "titulo": "Chinelo Piccadilly EVA Marshmallow C224 Casual Confortável Macia - Feminino",
    "categoria": "Calçados femininos",
-   "preco": "69,99",
+   "preco": "68,99",
    "preco_anterior": "99,99",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lg-mpwjo797zoxsd5",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "22293285845",
@@ -119,18 +119,18 @@
    "preco": "1.002,90",
    "preco_anterior": "1.023,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rd6h-m7l03ra34ljobb",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "22391025082",
    "titulo": "SMATRUL Tuya campainha sem fio inteligente wi-fi ao ar livre câmera HD visão noturna interfone visual monitoramento doméstico",
    "categoria": "Eletrodomésticos",
-   "preco": "90,59",
+   "preco": "90,63",
    "preco_anterior": "99,83",
    "imagem": "https://cf.shopee.com.br/file/cn-11134207-7qukw-lfuko6jhcbns57",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "22394397648",
@@ -139,18 +139,8 @@
    "preco": "39,65",
    "preco_anterior": "42,90",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-medm0np5ogsi41",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "22593743467",
-   "titulo": "Bota Feminina Lumiss Salto Alto Bloco Cano Alto Bico Quadrado",
-   "categoria": "Calçados femininos",
-   "preco": "134,09",
-   "preco_anterior": "149,90",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lv-mlmf1pftk5xg3d",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "22799496627",
@@ -163,24 +153,14 @@
    "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-25"
   },
   {
-   "id": "22994539387",
-   "titulo": "Lava-louças 15 Serviços Brastemp cor Inox com Smart Sensor - BLF61AR",
-   "categoria": "Eletrodomésticos",
-   "preco": "3.499,00",
-   "preco_anterior": "4.099,00",
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-825aj-muxm8rikh6o577",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
    "id": "22998483115",
    "titulo": "Lava-Louças Electrolux 8 Serviços Inox com Função Higienizar (LL08S)",
    "categoria": "Eletrodomésticos",
    "preco": "2.299,00",
    "preco_anterior": "2.399,00",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfhb-m9yituhhhbbl5e",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "23096230277",
@@ -189,8 +169,8 @@
    "preco": "479,00",
    "preco_anterior": "499,00",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7qvcv-lj1b2riinu812d",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "23198799772",
@@ -209,28 +189,18 @@
    "preco": "119,90",
    "preco_anterior": "139,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825ae-mv2jkezncz5tc5",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "23298514609",
    "titulo": "Lava-Louça Electrolux 8 Serviços Inox com Programa Lava &amp; Seca 50 min (LS08E)",
    "categoria": "Eletrodomésticos",
-   "preco": "1.949,00",
+   "preco": "1.999,00",
    "preco_anterior": "2.049,00",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823oh-mozs6eyvisjy5b",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "23497434970",
-   "titulo": "Bota Feminina Lumiss Cano Longo Salto Bloco Alto Confortável Zíper Macia Blogueira",
-   "categoria": "Calçados femininos",
-   "preco": "102,55",
-   "preco_anterior": "129,90",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lq-mlm70bx3sikl69",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "23693140564",
@@ -239,18 +209,8 @@
    "preco": "901,90",
    "preco_anterior": "922,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdxf-lzftgrjfovhe9c",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "23797477210",
-   "titulo": "Scarpin Feminino Shekinah Salto Fino Slingback Confortável Fivela Lançamento",
-   "categoria": "Calçados femininos",
-   "preco": "73,61",
-   "preco_anterior": "89,99",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820m4-mskbfd037sp1c8",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "23997771773",
@@ -259,28 +219,18 @@
    "preco": "2.699,90",
    "preco_anterior": "2.803,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdxb-m0c40w4oy7em33",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "28958033374",
    "titulo": "Lovito Casual Tênis Feminino Liso Respirável e Leve de Sola Alta Branco Combina com Tudo para Outono e Inverno LFA40382",
    "categoria": "Calçados femininos",
-   "preco": "87,32",
+   "preco": "86,44",
    "preco_anterior": "88,20",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825a8-mqlit2myxx57be",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "28959336908",
-   "titulo": "IELGY Três Barras Cabeça De Concha Preto casual Sapatos De Patinação Feminino 2026 Primavera Estudante Dedo Do Pé Redond",
-   "categoria": "Calçados femininos",
-   "preco": "158,99",
-   "preco_anterior": "162,90",
-   "imagem": "https://cf.shopee.com.br/file/cn-11134207-7ras8-mcimd1e1fkvd79",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "28985655627",
@@ -289,8 +239,8 @@
    "preco": "118,76",
    "preco_anterior": "123,68",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfhb-m97odj4tqefld9",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "42570633260",
@@ -299,28 +249,18 @@
    "preco": "132,00",
    "preco_anterior": "139,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259t-meyphz3aisqtf0",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "42916163088",
-   "titulo": "Sandália Plataforma Shekinah Salto Anabela Feminina Tiras Cruzadas Elegante Moda Macia",
-   "categoria": "Calçados femininos",
-   "preco": "73,61",
-   "preco_anterior": "94,99",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lt-msk9wbsytibreb",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "43670760225",
    "titulo": "Tênis Vizzano Feminino Casual Original",
    "categoria": "Calçados femininos",
-   "preco": "129,89",
+   "preco": "129,88",
    "preco_anterior": "129,90",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820mc-mttmoip0893614",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "45457311183",
@@ -339,18 +279,8 @@
    "preco": "294,00",
    "preco_anterior": "310,17",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820m9-mto5s225sqv69e",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "56407657850",
-   "titulo": "Bota Feminina Couro Cano Médio Burnish Bottero Original Bota de Couro Confortável Salto Bloco 6cm",
-   "categoria": "Calçados femininos",
-   "preco": "172,99",
-   "preco_anterior": "229,99",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820m9-mpxme06rrnr418",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "58200404985",
@@ -366,11 +296,11 @@
    "id": "58223191529",
    "titulo": "Smart TV 75&quot; TCL 4K UHD QLED 75P7L Google TV 2026",
    "categoria": "Eletrodomésticos",
-   "preco": "2.650,98",
+   "preco": "2.421,55",
    "preco_anterior": "3.007,98",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259a-mwsob96aopan3d",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "58257998192",
@@ -379,18 +309,8 @@
    "preco": "419,96",
    "preco_anterior": "419,99",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820mf-mwt6rqwh3fupd9",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "58260653317",
-   "titulo": "3 Peças Controle Remoto 7748 - 8074 Universal | TX NEXUM HERO GO CHROME - Envio Rapido 12h Úteis",
-   "categoria": "Eletrodomésticos",
-   "preco": "34,90",
-   "preco_anterior": "34,99",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lv-mo86t7mxg4jke9",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "58269115230",
@@ -399,8 +319,8 @@
    "preco": "14,75",
    "preco_anterior": "14,92",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820ld-mtmcvz7uowea0a",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "8339037168",
@@ -409,18 +329,8 @@
    "preco": "56,16",
    "preco_anterior": "59,90",
    "imagem": "https://cf.shopee.com.br/file/06483a6f8dec2cd0e3940eceb49a767f",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
-  },
-  {
-   "id": "8529111909",
-   "titulo": "Smatrul Inteligente Ir Controle Remoto Wifi Ir Blaster Controlador Universal Hub Repetidor Trabalhar Com Alexa Tuya App Casa Inteligente",
-   "categoria": "Eletrodomésticos",
-   "preco": "49,09",
-   "preco_anterior": "49,98",
-   "imagem": "https://cf.shopee.com.br/file/2ce5525c3600f13589be1cd0d7f567b8",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   },
   {
    "id": "9224973390",
@@ -429,8 +339,8 @@
    "preco": "132,90",
    "preco_anterior": "134,65",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lrxi7kbc0ld05a",
-   "verificado_em": "2026-12-20",
-   "fonte": "lote anterior do Achei motor, aguardando reverificação"
+   "verificado_em": "2026-12-26",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-26"
   }
  ]
 }
