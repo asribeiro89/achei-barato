@@ -69,7 +69,7 @@ function card(o){
   if(valid)url.searchParams.set('c',channel);
   a.href=url.href;
   const ph=span('ph',''),cb=span('card-body','');
-  if(typeof o.i==='string'&&(/^https:\/\/cf\.shopee\.com\.br\/file\/[a-zA-Z0-9_-]+$/.test(o.i)||o.i==='/tamandua-busca.webp')){
+  if(typeof o.i==='string'&&(/^https:\/\/cf\.shopee\.com\.br\/file\/[a-zA-Z0-9_-]+$/.test(o.i))){
     const im=document.createElement('img');im.loading='lazy';im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>im.dataset.err=1;im.src=o.i;ph.append(im);
   }
   cb.append(span('cat',o.categoria),span('t',o.t));
