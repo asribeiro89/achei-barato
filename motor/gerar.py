@@ -1,21 +1,28 @@
 #!/usr/bin/env python3
 """Achei motor reconstruído: gera baixou-hoje.html a partir de motor/ofertas.json.
 
-Uso: python3 motor/gerar.py
+Uso: python3 motor/gerar.py [--out DIR]
 Alimentação: editar motor/ofertas.json com ofertas verificadas no dia
-(preço, preço anterior, imagem, categoria, título, id da página p/<id>.html
-e verificado_em). Nunca inventar preço: sem verificação, manter a data antiga.
+(preço, preço anterior, imagem, categoria, título, id da página p/<id>.html,
+verificado_em e fonte) e registrar a verificação com
+python3 motor/registrar_verificacoes.py. Nunca inventar preço: sem
+verificação, manter a data antiga.
 O mascote Tamanduá vem do estilo.css (hero e marca); nunca remover esse bloco ao regenerar.
-Trava: antes de escrever qualquer arquivo, motor/validar_tamandua.py confere o
-bloco no estilo.css, os assets e a referência na página gerada. Se algo sumiu,
-o motor falha alto e não publica nada.
+Travas: antes de escrever qualquer arquivo, motor/validar_ofertas.py
+(AB-01) confere preço vinculado a fonte + verificado_em + registro, e
+motor/validar_tamandua.py confere o bloco no estilo.css, os assets e a
+referência na página gerada. Se algo falhar, o motor falha alto e não
+publica nada. Com --out DIR, escreve o baixou-hoje.html em DIR em vez
+da raiz (o CI usa para comparar byte a byte com o HTML versionado).
 """
+import argparse
 import html
 import json
 import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import validar_ofertas
 import validar_tamandua
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -54,6 +61,13 @@ def preco_tag(preco: str) -> str:
 
 
 def card(o: dict) -> str:
+    # "Baixou" só com queda real em centavos; sem queda, sem alegação.
+    # (A trava AB-01 já barra a geração nesse caso; isto é defesa dupla.)
+    queda = ""
+    if validar_ofertas.preco_centavos(o["preco_anterior"]) > validar_ofertas.preco_centavos(
+        o["preco"]
+    ):
+        queda = f'<span class="drop">Baixou de R$ {o["preco_anterior"]}</span>'
     return (
         f'<li class="tile"><a href="{SITE}/p/{o["id"]}.html">'
         f'<span class="ph"><img src="{html.escape(o["imagem"])}" alt="" '
@@ -61,12 +75,23 @@ def card(o: dict) -> str:
         f'{preco_tag(o["preco"])}</span>'
         f'<span class="card-body"><span class="cat">{html.escape(o["categoria"])}</span>'
         f'<span class="t">{html.escape(o["titulo"])}</span>'
-        f'<span class="drop">Baixou de R$ {o["preco_anterior"]}</span>'
+        f"{queda}"
         f'<span class="card-cta">Ver preço conferido</span></span></a></li>'
     )
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Gera baixou-hoje.html")
+    parser.add_argument(
+        "--out",
+        type=pathlib.Path,
+        default=None,
+        help="diretório alternativo de saída (CI compara com o versionado)",
+    )
+    args = parser.parse_args()
+    # Trava de preço verificado (AB-01): preço sem fonte/data/registro
+    # ou "queda" sem queda real barra tudo antes de gerar.
+    validar_ofertas.exigir(RAIZ)
     # Trava do mascote, parte 1: CSS e assets íntegros antes de gerar.
     validar_tamandua.exigir(RAIZ)
     nav = "".join(
@@ -79,7 +104,9 @@ def main() -> None:
     # Trava do mascote, parte 2: a página gerada precisa referenciar o
     # estilo.css com marca/hero. Só escreve depois de validar.
     validar_tamandua.exigir(RAIZ, pagina_gerada=pagina)
-    (RAIZ / "baixou-hoje.html").write_text(pagina, encoding="utf-8")
+    destino = (args.out or RAIZ) / "baixou-hoje.html"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(pagina, encoding="utf-8")
     print(f"baixou-hoje.html gerado com {len(OFERTAS)} ofertas, atualizado_em={ATUALIZADO}")
 
 
