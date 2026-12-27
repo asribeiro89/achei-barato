@@ -73,3 +73,20 @@ reavalia contra os parâmetros → Anderson valida.
 - Atribuição corrigida: os hashes dos assets foram **fixados no
   PR #8**; o PR #6 introduziu a validação inicial do mascote.
 - `motor/README.md` atualizado com as novas travas e o pipeline.
+
+## Resultado da integração (27/12/2026)
+- PR #12 mergeado na main: merge `b2b87409a37e52475410793ac39f3cd948d459c9`.
+  Rollback: `df38f19f0271905237c2c0c2f7b6312c463b5121` (merge do PR #11).
+- Pipeline no PR (run 52130520875): job `validar` verde.
+- Pipeline na main (run 52130666962): `validar` verde (AB-01, AB-03,
+  regressão, AB-04 byte a byte, manifesto) e `publicar` verde
+  (artefato baixado, manifesto sha256 conferido, deploy-pages
+  concluído). Pages segue `built`.
+- Site ao vivo conferido após o merge (27/12/2026, ~12h33 -03):
+  acheibaratohoje.com.br/baixou-hoje.html exibindo os 33 achados de
+  2026-12-27 — vitrine intacta.
+- Ressalva AB-02: a API do Pages ainda reporta `build_type: legacy`;
+  o deploy do artefato validado pelo `publicar` ocorreu, mas a troca
+  definitiva da fonte para "GitHub Actions" em Settings → Pages
+  continua como passo manual registrado em
+  `docs/publicacao-bloqueante.md`.
