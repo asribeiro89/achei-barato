@@ -5,6 +5,7 @@ Uso: python3 motor/testes/test_regressao.py
 Cada teste reproduz uma contraprova do revisor e exige que a trava
 barre. Sem dependências além da biblioteca padrão.
 """
+import datetime
 import copy
 import json
 import pathlib
@@ -75,6 +76,57 @@ class TestAB01PrecoVerificado(unittest.TestCase):
         del registro[dados["ofertas"][0]["id"]]
         probs = validar_ofertas.problemas(dados, registro)
         self.assertTrue(any("sem registro" in p for p in probs), probs)
+
+
+    def test_janela_local_da_edicao(self):
+        dados, registro = dados_e_registro()
+        oferta = dados["ofertas"][0]
+        dados["ofertas"] = [oferta]
+        dados["atualizado_em"] = "2026-12-27"
+        agora = datetime.datetime(2026, 12, 27, 14, tzinfo=validar_ofertas.FUSO)
+        for data, aceita in [
+            ("2026-12-27", True),
+            ("2026-12-27T03:00:00Z", True),
+            ("2026-12-27T02:59:59Z", False),
+            ("2026-12-26", False),
+            ("2026-11-26", False),
+            ("2026-12-27T14:01:00-03:00", False),
+            ("2026-12-28", False),
+        ]:
+            with self.subTest(data=data):
+                registro[oferta["id"]]["verificado_em"] = oferta["verificado_em"] = data
+                self.assertEqual(not validar_ofertas.problemas(
+                    dados, registro, agora=agora), aceita)
+        dados["atualizado_em"] = "2026-12-28"
+        self.assertTrue(validar_ofertas.problemas(dados, registro, agora=agora))
+
+    def test_id_unico(self):
+        dados, registro = dados_e_registro()
+        dados["ofertas"].append(copy.deepcopy(dados["ofertas"][0]))
+        erros = validar_ofertas.problemas(dados, registro)
+        self.assertTrue(any("duplicado" in p for p in erros))
+
+    def test_registro_invalido_preserva_anterior(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as pasta:
+            motor = pathlib.Path(pasta) / "motor"
+            shutil.copytree(MOTOR, motor)
+            destino = motor / "verificacoes.json"
+            anterior = destino.read_bytes()
+            dados, _ = dados_e_registro()
+            removida = dados["ofertas"].pop()
+            ativa = dados["ofertas"][0]
+            ativa["verificado_em"] = "2001-01-01"
+            def registrar():
+                (motor / "ofertas.json").write_text(json.dumps(dados), encoding="utf-8")
+                return subprocess.run([sys.executable, str(motor / "registrar_verificacoes.py")],
+                                      capture_output=True).returncode
+            self.assertNotEqual(registrar(), 0)
+            self.assertEqual(destino.read_bytes(), anterior)
+            ativa["verificado_em"] = dados["atualizado_em"]
+            self.assertEqual(registrar(), 0)
+            self.assertEqual(json.loads(destino.read_bytes())[removida["id"]],
+                             REGISTRO[removida["id"]])
 
 
 class TestAB03ContratoMascote(unittest.TestCase):
