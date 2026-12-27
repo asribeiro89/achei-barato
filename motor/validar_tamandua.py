@@ -13,6 +13,20 @@ Em 26/12/2026 a página de busca exibia o mascote DUPLICADO: além do
 Por isso a trava também fixa o hash dos assets aprovados (arte com
 um único Tamanduá) e proíbe <img> do mascote nas páginas: o hero
 mostra o Tamanduá uma única vez, só pelo estilo.css.
+
+Contrato do mascote (AB-03 da revisão GPT 6.3, 27/12/2026) — UMA
+representação visível do Tamanduá por página, nunca cortado:
+  - cada página coberta tem exatamente 1 hero (e 1 hero-box);
+  - os arquivos dos assets (tamandua.webp, tamandua-busca.webp) só
+    podem ser referenciados pelo estilo.css — nunca em HTML nem em
+    JavaScript das páginas, nem como "imagem de produto" em
+    busca.json (a busca criava <img> do mascote via JS para o item
+    55568492536; cartão de resultado não é exceção);
+  - nenhuma regra do estilo.css pode esconder o mascote do hero
+    (.hero-box::after) nem trocar seu fundo; a marca (.brand::before)
+    só pode ser ocultada pela regra intencional
+    body:has(.hero .search) — quando o hero com busca está presente,
+    quem aparece é o mascote do hero, mantendo 1 por página.
 """
 import hashlib
 import pathlib
@@ -91,11 +105,97 @@ def problemas_pagina(html_texto: str, nome: str) -> list:
             f"{nome} embute o mascote num <img> além do bloco do estilo.css: "
             "Tamanduá duplicado. O hero mostra o mascote uma única vez, só pelo CSS."
         )
+    # Contrato AB-03: exatamente 1 hero por página coberta.
+    heros = len(re.findall(r'class="hero[ "]', html_texto))
+    if heros != 1:
+        problemas.append(
+            f"{nome} tem {heros} seções hero; o contrato é exatamente 1 "
+            "(um segundo hero duplica o mascote)"
+        )
+    hero_boxes = html_texto.count('class="hero-box"')
+    if hero_boxes != 1:
+        problemas.append(
+            f"{nome} tem {hero_boxes} hero-box; o contrato é exatamente 1"
+        )
+    # Contrato AB-03: os assets do mascote só vivem no estilo.css.
+    # Referência em HTML ou em JavaScript da página (inclusive a que
+    # vira <img> depois do carregamento) duplica o mascote.
+    for asset in ASSETS:
+        if asset in html_texto:
+            problemas.append(
+                f"{nome} referencia {asset} fora do estilo.css (HTML ou JS): "
+                "o mascote é uma representação por página, só pelo CSS"
+            )
+    return problemas
+
+
+def problemas_visibilidade_css(raiz: pathlib.Path = RAIZ) -> list:
+    """Nenhuma regra pode esconder o mascote nem trocar o fundo dele.
+
+    Exceção intencional e única: `body:has(.hero .search)` oculta a
+    marca quando o hero com busca está na página — nesse caso o
+    mascote visível é o do hero, e a contagem continua 1 por página.
+    """
+    problemas = []
+    css = raiz / "estilo.css"
+    if not css.is_file():
+        return problemas
+    texto = css.read_text(encoding="utf-8", errors="replace")
+    texto = re.sub(r"/\*.*?\*/", "", texto, flags=re.DOTALL)
+    for seletor, declaracoes in re.findall(r"([^{}]+)\{([^{}]*)\}", texto):
+        sel = " ".join(seletor.split())
+        decl = declaracoes.replace(" ", "").lower()
+        esconde = (
+            "display:none" in decl
+            or "visibility:hidden" in decl
+            or "opacity:0" in decl
+            or "opacity:0;" in decl
+        )
+        if ".hero-box::after" in sel:
+            if esconde:
+                problemas.append(
+                    f"estilo.css esconde o mascote do hero: regra {sel!r} "
+                    "com display/visibility/opacity zerados"
+                )
+            if "background:none" in decl or "background:0" in decl:
+                problemas.append(
+                    f"estilo.css remove o fundo do mascote do hero: regra {sel!r}"
+                )
+        if ".brand::before" in sel and esconde:
+            if ":has(.hero .search)" not in sel:
+                problemas.append(
+                    f"estilo.css esconde o mascote da marca fora da exceção "
+                    f"intencional do hero com busca: regra {sel!r}"
+                )
+    return problemas
+
+
+def problemas_busca_json(raiz: pathlib.Path = RAIZ) -> list:
+    """Nenhum item de busca.json pode usar o mascote como imagem."""
+    problemas = []
+    caminho = raiz / "busca.json"
+    if not caminho.is_file():
+        return ["busca.json sumiu"]
+    try:
+        import json
+
+        itens = json.loads(caminho.read_text(encoding="utf-8"))
+    except Exception as erro:
+        return [f"busca.json ilegível: {erro}"]
+    for item in itens if isinstance(itens, list) else []:
+        imagem = str(item.get("i", ""))
+        if any(asset in imagem for asset in ASSETS):
+            problemas.append(
+                f"busca.json usa o mascote como imagem do item {item.get('id')}: "
+                "cartão de resultado não é exceção ao contrato de 1 mascote por página"
+            )
     return problemas
 
 
 def validar(raiz: pathlib.Path = RAIZ, pagina_gerada: str = None) -> list:
     problemas = problemas_css_e_assets(raiz)
+    problemas += problemas_visibilidade_css(raiz)
+    problemas += problemas_busca_json(raiz)
     for nome in PAGINAS:
         caminho = raiz / nome
         if nome == "baixou-hoje.html" and pagina_gerada is not None:

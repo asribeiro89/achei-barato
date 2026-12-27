@@ -1,0 +1,102 @@
+name: Validar e publicar
+
+# Publicação bloqueante (AB-02 da revisão GPT 6.3, 27/12/2026).
+# Antes, a validação do Tamanduá e o deploy do Pages eram fluxos
+# independentes: dava para integrar e publicar com a validação
+# pendente ou reprovada (o PR #9 integrou 5 s antes de o job de
+# validação sequer começar). Agora é um pipeline só:
+#
+#   validar  -> gera o manifesto sha256 da árvore validada e sobe a
+#               árvore como artefato;
+#   publicar -> baixa o artefato, confere o manifesto sha256 e
+#               publica NO PAGES EXATAMENTE esse artefato.
+#
+# Falha, cancelamento ou ausência da validação => job publicar não
+# roda => zero deploys. Artefato substituído ou SHA divergente =>
+# a conferência do manifesto falha => zero deploys. Vale para PR
+# (só valida) e para push na main (valida e publica), cobrindo
+# também alteração direta na branch.
+#
+# Pré-requisito único, fora do Git: em Settings > Pages, a fonte de
+# publicação precisa ser "GitHub Actions" (o passo configure-pages
+# tenta ativar; se a conta exigir o ajuste manual, ele é o único
+# passo fora deste arquivo). Desenho completo em
+# docs/publicacao-bloqueante.md.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    outputs:
+      manifesto_sha256: ${{ steps.manifesto.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Trava de preço verificado (AB-01)
+        run: python3 motor/validar_ofertas.py
+      - name: Trava do Tamanduá e contrato do mascote (AB-03)
+        run: python3 motor/validar_tamandua.py
+      - name: Testes de regressão da revisão
+        run: |
+          python3 motor/testes/test_regressao.py
+          node motor/testes/test_busca_dom.mjs
+      - name: HTML versionado confere byte a byte com o gerado (AB-04)
+        run: |
+          python3 motor/gerar.py --out /tmp/gerado
+          cmp /tmp/gerado/baixou-hoje.html baixou-hoje.html
+      - name: Manifesto sha256 da árvore validada
+        id: manifesto
+        run: |
+          find . -path ./.git -prune -o -type f -print0 \
+            | sort -z | xargs -0 sha256sum > /tmp/manifesto.txt
+          echo "sha256=$(sha256sum /tmp/manifesto.txt | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          cp /tmp/manifesto.txt manifesto-sha256.txt
+      - name: Subir a árvore validada como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-validado-${{ github.sha }}
+          path: .
+          include-hidden-files: true
+          retention-days: 7
+
+  publicar:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Baixar o artefato validado
+        uses: actions/download-artifact@v4
+        with:
+          name: site-validado-${{ github.sha }}
+          path: site
+      - name: Conferir o manifesto antes de publicar
+        run: |
+          cd site
+          test "$(sha256sum manifesto-sha256.txt | cut -d' ' -f1)" = "${{ needs.validar.outputs.manifesto_sha256 }}"
+          sha256sum -c manifesto-sha256.txt --quiet
+          rm manifesto-sha256.txt
+      - name: Configurar o Pages
+        uses: actions/configure-pages@v5
+      - name: Subir o artefato conferido para o Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
