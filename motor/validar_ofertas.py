@@ -11,8 +11,8 @@ de motor/ofertas.json precisa trazer, juntos:
   - preco e preco_anterior em reais (formato "1.851,91");
   - fonte não vazia (onde o preço foi conferido);
   - verificado_em: data (ou data/hora ISO) da conferência, em
-    America/Sao_Paulo, não futura e com no máximo FRESCURA_MAX_DIAS
-    dias em relação a `atualizado_em` do próprio arquivo;
+    America/Sao_Paulo, não futura e no mesmo dia da edição
+    indicado em `atualizado_em`;
   - registro idêntico em motor/verificacoes.json (preço em centavos,
     preço anterior em centavos, verificado_em e fonte).
 
@@ -47,7 +47,6 @@ except Exception:  # pragma: no cover - ambientes sem tzdata
     FUSO = datetime.timezone(datetime.timedelta(hours=-3))
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-FRESCURA_MAX_DIAS = 31
 
 _RE_PRECO = re.compile(r"^\d{1,3}(\.\d{3})*,\d{2}$|^\d+,\d{2}$")
 
@@ -56,11 +55,10 @@ def preco_centavos(texto):
     """'1.851,91' -> 185191. Levanta ValueError se o formato fugir."""
     if not isinstance(texto, str) or not _RE_PRECO.match(texto.strip()):
         raise ValueError(f"preço fora do formato '1.851,91': {texto!r}")
-    limpo = texto.strip().replace(".", "").replace(",", ".")
-    return int(round(float(limpo) * 100))
+    return int(texto.strip().replace(".", "").replace(",", ""))
 
 
-def _data_verificacao(valor):
+def _data_verificacao(valor, agora):
     """Aceita '2026-12-27' ou ISO com hora; devolve date em São Paulo."""
     if not isinstance(valor, str) or not valor.strip():
         raise ValueError("verificado_em vazio")
@@ -75,10 +73,12 @@ def _data_verificacao(valor):
         raise ValueError(f"verificado_em não é data ISO válida: {valor!r}")
     if instante.tzinfo is None:
         instante = instante.replace(tzinfo=FUSO)
+    if instante > agora:
+        raise ValueError("horário de verificação futuro")
     return instante.astimezone(FUSO).date()
 
 
-def problemas(dados, registro):
+def problemas(dados, registro, *, agora=None):
     """dados = conteúdo de ofertas.json; registro = verificacoes.json."""
     problemas = []
     if not isinstance(dados, dict) or not isinstance(dados.get("ofertas"), list):
@@ -90,14 +90,25 @@ def problemas(dados, registro):
     if not isinstance(registro, dict):
         return ["verificacoes.json inválido: esperado objeto id -> registro"]
 
+    agora = (agora or datetime.datetime.now(FUSO)).astimezone(FUSO)
+    if atualizado > agora.date():
+        problemas.append("data da edição no futuro")
+    vistos = set()
     for oferta in dados["ofertas"]:
-        oid = oferta.get("id", "?")
+        if not isinstance(oferta, dict):
+            problemas.append("oferta inválida")
+            continue
+        oid = str(oferta.get("id", ""))
+        if not re.fullmatch(r"[1-9][0-9]*", oid) or oid in vistos:
+            problemas.append(f"id inválido ou duplicado: {oid!r}")
+            continue
+        vistos.add(oid)
         rotulo = f"oferta {oid}"
         fonte = oferta.get("fonte")
         if not isinstance(fonte, str) or not fonte.strip():
             problemas.append(f"{rotulo}: preço sem fonte de verificação")
         try:
-            verificado = _data_verificacao(oferta.get("verificado_em"))
+            verificado = _data_verificacao(oferta.get("verificado_em"), agora)
         except ValueError as erro:
             problemas.append(f"{rotulo}: {erro}")
             verificado = None
@@ -107,11 +118,10 @@ def problemas(dados, registro):
                     f"{rotulo}: verificado_em {verificado} está no futuro "
                     f"em relação a atualizado_em {atualizado}"
                 )
-            elif (atualizado - verificado).days > FRESCURA_MAX_DIAS:
+            elif verificado < atualizado:
                 problemas.append(
-                    f"{rotulo}: verificado_em {verificado} está a mais de "
-                    f"{FRESCURA_MAX_DIAS} dias de atualizado_em {atualizado}: "
-                    "verificação vencida, reconfira o preço na fonte"
+                    f"{rotulo}: verificação vencida para esta edição "
+                    f"({verificado} < {atualizado}). Reconfira ou retire a oferta do dia."
                 )
         try:
             preco = preco_centavos(oferta.get("preco"))
@@ -126,7 +136,7 @@ def problemas(dados, registro):
                 "não há alegação de queda"
             )
         reg = registro.get(str(oid))
-        if reg is None:
+        if not isinstance(reg, dict):
             problemas.append(
                 f"{rotulo}: sem registro em motor/verificacoes.json; "
                 "preço sem comprovação registrada não publica"
@@ -139,7 +149,7 @@ def problemas(dados, registro):
             "fonte": fonte,
         }
         for campo, valor in esperado.items():
-            if reg.get(campo) != valor:
+            if type(reg.get(campo)) is not type(valor) or reg.get(campo) != valor:
                 problemas.append(
                     f"{rotulo}: registro de verificação diverge em {campo} "
                     f"(registro={reg.get(campo)!r}, oferta={valor!r}); "
@@ -166,7 +176,9 @@ def validar(raiz=RAIZ):
 
 
 def exigir(raiz=RAIZ):
-    problemas_encontrados = validar(raiz)
+    # Entregar ao chamador a própria entrada validada, sem nova leitura.
+    dados, registro = carregar(raiz)
+    problemas_encontrados = problemas(dados, registro)
     if problemas_encontrados:
         print("ERRO: trava de preço verificado barrou a publicação.", file=sys.stderr)
         for p in problemas_encontrados:
@@ -177,6 +189,7 @@ def exigir(raiz=RAIZ):
             file=sys.stderr,
         )
         raise SystemExit(1)
+    return dados
 
 
 if __name__ == "__main__":

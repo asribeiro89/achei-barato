@@ -7,13 +7,13 @@ Gerador replicável da vitrine, reconstruído no Git em 24/12/2026 depois que o 
 - `motor/verificacoes.json` é o registro da verificação (preço em centavos, preço anterior em centavos, `verificado_em` e fonte por oferta). Depois de reverificar os preços na fonte e atualizar o JSON, rode `python3 motor/registrar_verificacoes.py` para registrar. Sem registro idêntico, a trava AB-01 barra a geração.
 - `python3 motor/gerar.py` regenera `baixou-hoje.html` mantendo layout, navegação e domínio. Não edite o HTML gerado à mão, edite o JSON e rode o motor. `python3 motor/gerar.py --out DIR` escreve em DIR (o CI usa para comparar byte a byte com o HTML versionado, AB-04).
 - A atualização diária roda no Muse antes da janela das 10h: reverificar preços, atualizar o JSON com a data do dia, registrar a verificação, gerar, publicar no Git com rollback identificado e conferir o site no ar.
-- Publicação: um pipeline só (`.github/workflows/publicar.yml`) valida e depois publica no Pages exatamente o artefato validado, com manifesto sha256 (AB-02; desenho em `docs/publicacao-bloqueante.md`). Testes de regressão: `python3 motor/testes/test_regressao.py` e `node motor/testes/test_busca_dom.mjs`.
+- Publicação: o pipeline `.github/workflows/publicar.yml` valida o pacote tar e seu SHA-256. Ative a fonte GitHub Actions no Pages e exija o check validar na main para bloquear publicações paralelas (AB-02; desenho em `docs/publicacao-bloqueante.md`). Testes de regressão: `python3 motor/testes/test_regressao.py` e `node motor/testes/test_busca_dom.mjs`.
 
 ## Regras
-- Preço só com verificação, data e registro (`motor/validar_ofertas.py`): fonte obrigatória, `verificado_em` fresco (até 31 dias de `atualizado_em`, nunca futuro), e "Baixou" só com queda real em centavos. Mudou o preço, a verificação anterior está invalidada. Sem verificação, manter a data antiga e não anunciar como oferta do dia.
+- Preço só com verificação, data e registro (`motor/validar_ofertas.py`): fonte obrigatória, `verificado_em` no mesmo dia de `atualizado_em` em São Paulo, nunca futuro, e "Baixou" só com queda real em centavos. Mudou o preço, a verificação anterior está invalidada. Sem verificação, manter a data antiga e não anunciar como oferta do dia.
 - Nunca clicar no próprio link comissionado. Afiliado a.s.ribeiro.
 - Sem segredos no Git. Não apagar `CNAME` nem `.nojekyll`.
-- Rollback: commit anterior na main ou branch da atualização. Para voltar, restaurar `motor/ofertas.json` e `baixou-hoje.html` do commit anterior e rodar o motor.
+- Rollback: commit anterior na main ou branch da atualização. Para voltar, restaurar `motor/ofertas.json`, `motor/verificacoes.json` e `baixou-hoje.html` do commit anterior e rodar o motor.
 
 ## Fonte de ofertas
 A API automática da Shopee exige credencial que não está no Git. Enquanto isso, a alimentação é o arquivo versionado, preenchido na verificação diária das ofertas. Se uma credencial oficial for disponibilizada fora do Git, o motor pode ganhar um coletor sem mudar o formato do JSON.

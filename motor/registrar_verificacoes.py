@@ -13,6 +13,7 @@ nunca divirjam em silêncio: mudou o preço sem registrar, não publica.
 import json
 import pathlib
 import sys
+import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import validar_ofertas
@@ -32,13 +33,24 @@ def main() -> None:
             "verificado_em": oferta["verificado_em"],
             "fonte": oferta["fonte"],
         }
+    erros = validar_ofertas.problemas(dados, registro)
+    if erros:
+        raise SystemExit("\n".join(erros))
     destino = RAIZ / "motor" / "verificacoes.json"
-    destino.write_text(
-        json.dumps(registro, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
+    # Não apagar evidências de itens que saíram da vitrine do dia.
+    if destino.exists():
+        anterior = json.loads(destino.read_text(encoding="utf-8"))
+        if not isinstance(anterior, dict):
+            raise SystemExit("registro anterior inválido")
+        registro = {**anterior, **registro}
+    with tempfile.TemporaryDirectory(dir=destino.parent) as pasta:
+        tmp = pathlib.Path(pasta) / destino.name
+        tmp.write_text(
+            json.dumps(registro, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        tmp.replace(destino)
     print(f"verificacoes.json registrado com {len(registro)} ofertas.")
-    validar_ofertas.exigir(RAIZ)
     print("Registro confere com ofertas.json.")
 
 
