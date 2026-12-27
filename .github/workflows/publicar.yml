@@ -1,28 +1,7 @@
 name: Validar e publicar
 
-# Publicação bloqueante (AB-02 da revisão GPT 6.3, 27/12/2026).
-# Antes, a validação do Tamanduá e o deploy do Pages eram fluxos
-# independentes: dava para integrar e publicar com a validação
-# pendente ou reprovada (o PR #9 integrou 5 s antes de o job de
-# validação sequer começar). Agora é um pipeline só:
-#
-#   validar  -> gera o manifesto sha256 da árvore validada e sobe a
-#               árvore como artefato;
-#   publicar -> baixa o artefato, confere o manifesto sha256 e
-#               publica NO PAGES EXATAMENTE esse artefato.
-#
-# Falha, cancelamento ou ausência da validação => job publicar não
-# roda => zero deploys. Artefato substituído ou SHA divergente =>
-# a conferência do manifesto falha => zero deploys. Vale para PR
-# (só valida) e para push na main (valida e publica), cobrindo
-# também alteração direta na branch.
-#
-# Pré-requisito único, fora do Git: em Settings > Pages, a fonte de
-# publicação precisa ser "GitHub Actions" (o passo configure-pages
-# tenta ativar; se a conta exigir o ajuste manual, ele é o único
-# passo fora deste arquivo). Desenho completo em
-# docs/publicacao-bloqueante.md.
-
+# AB-02. Em Settings, selecione Pages com GitHub Actions e exija o
+# check validar na main. Só um administrador pode desligar o caminho legado.
 on:
   push:
     branches: [main]
@@ -35,9 +14,12 @@ jobs:
   validar:
     runs-on: ubuntu-latest
     outputs:
-      manifesto_sha256: ${{ steps.manifesto.outputs.sha256 }}
+      pacote_sha256: ${{ steps.pacote.outputs.sha256 }}
+      nome: ${{ steps.pacote.outputs.nome }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -49,29 +31,43 @@ jobs:
         run: |
           python3 motor/testes/test_regressao.py
           node motor/testes/test_busca_dom.mjs
+          python3 motor/testes/test_mascote.py
       - name: HTML versionado confere byte a byte com o gerado (AB-04)
         run: |
-          python3 motor/gerar.py --out /tmp/gerado
-          cmp /tmp/gerado/baixou-hoje.html baixou-hoje.html
-      - name: Manifesto sha256 da árvore validada
-        id: manifesto
+          python3 motor/gerar.py --out "$RUNNER_TEMP/gerado"
+          cmp "$RUNNER_TEMP/gerado/baixou-hoje.html" baixou-hoje.html
+      - name: Empacotar somente a árvore pública do commit validado
+        id: pacote
+        shell: bash
         run: |
-          find . -path ./.git -prune -o -type f -print0 \
-            | sort -z | xargs -0 sha256sum > /tmp/manifesto.txt
-          echo "sha256=$(sha256sum /tmp/manifesto.txt | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-          cp /tmp/manifesto.txt manifesto-sha256.txt
-      - name: Subir a árvore validada como artefato
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code HEAD --
+          # Arquivos rastreados do site. O motor, .git e os documentos ficam fora.
+          publicos=(.nojekyll 404.html CNAME baixou-hoje.html busca.json estilo.css
+                    index.html og.png robots.txt sitemap.xml tamandua.webp
+                    tamandua-busca.webp buscar c p)
+          git ls-tree -r "$GITHUB_SHA" -- "${publicos[@]}" |
+            awk '$1 !~ /^100(644|755)$/ {exit 1}'
+          git archive --format=tar --output="$RUNNER_TEMP/artifact.tar" \
+            "$GITHUB_SHA" -- "${publicos[@]}"
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/artifact.tar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "nome=site-$GITHUB_SHA-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Subir pacote imutável do Pages
         uses: actions/upload-artifact@v4
         with:
-          name: site-validado-${{ github.sha }}
-          path: .
-          include-hidden-files: true
+          name: ${{ steps.pacote.outputs.nome }}
+          path: ${{ runner.temp }}/artifact.tar
+          if-no-files-found: error
           retention-days: 7
 
   publicar:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: validar
     runs-on: ubuntu-latest
+    concurrency:
+      group: achei-barato-pages
+      cancel-in-progress: false
     permissions:
       contents: read
       pages: write
@@ -80,23 +76,26 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Baixar o artefato validado
+      - name: Baixar o pacote do próprio run
         uses: actions/download-artifact@v4
         with:
-          name: site-validado-${{ github.sha }}
-          path: site
-      - name: Conferir o manifesto antes de publicar
+          name: ${{ needs.validar.outputs.nome }}
+          path: pacote
+      - name: Conferir bytes, commit, fonte de publicação e revisão atual
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESPERADO: ${{ needs.validar.outputs.pacote_sha256 }}
         run: |
-          cd site
-          test "$(sha256sum manifesto-sha256.txt | cut -d' ' -f1)" = "${{ needs.validar.outputs.manifesto_sha256 }}"
-          sha256sum -c manifesto-sha256.txt --quiet
-          rm manifesto-sha256.txt
-      - name: Configurar o Pages
-        uses: actions/configure-pages@v5
-      - name: Subir o artefato conferido para o Pages
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      - name: Publicar
+          set -euo pipefail
+          test -f pacote/artifact.tar
+          test "$(find pacote -mindepth 1 -printf x)" = x
+          test "$(sha256sum pacote/artifact.tar | cut -d' ' -f1)" = "$ESPERADO"
+          test "$(git get-tar-commit-id < pacote/artifact.tar)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+      - name: Publicar o mesmo artefato sem reempacotar
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.validar.outputs.nome }}
