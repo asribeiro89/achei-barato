@@ -3,7 +3,7 @@
 
 Uso: python3 motor/validar_tamandua.py
 Roda na regeneração (motor/gerar.py importa daqui) e no CI
-(.github/workflows/tamandua.yml). Sem o mascote, nada é publicado:
+(.github/workflows/publicar.yml). Sem o mascote, nada é publicado:
 o processo sai com código 1 e mensagem clara.
 
 Histórico: em 19 e 20/12/2026 as regenerações sobrescreveram o
@@ -29,6 +29,8 @@ representação visível do Tamanduá por página, nunca cortado:
     quem aparece é o mascote do hero, mantendo 1 por página.
 """
 import hashlib
+from collections import Counter
+from html.parser import HTMLParser
 import pathlib
 import re
 import sys
@@ -92,31 +94,36 @@ def problemas_css_e_assets(raiz: pathlib.Path = RAIZ) -> list:
     return problemas
 
 
+class _Classes(HTMLParser):
+    """Conte elementos pelas classes reais, sem supor ordem ou aspas."""
+    def __init__(self):
+        super().__init__()
+        self.total = Counter()
+
+    def handle_starttag(self, tag, attrs):
+        self.total.update(set((dict(attrs).get("class") or "").split()))
+
+
 def problemas_pagina(html_texto: str, nome: str) -> list:
     """A página só mostra o mascote se carregar o estilo.css e tiver
     a marca ou o hero onde o bloco do Tamanduá se pendura."""
     problemas = []
     if "estilo.css" not in html_texto:
         problemas.append(f"{nome} não referencia estilo.css, o Tamanduá não aparece")
-    if 'class="brand"' not in html_texto and 'class="hero' not in html_texto:
-        problemas.append(f"{nome} perdeu a marca e o hero onde o Tamanduá aparece")
+    classes = _Classes()
+    classes.feed(html_texto)
+    classes.close()
+    if classes.total["brand"] != 1:
+        problemas.append(f"{nome} precisa de exatamente uma marca")
     if re.search(r"<img[^>]*tamandua", html_texto, re.IGNORECASE):
         problemas.append(
             f"{nome} embute o mascote num <img> além do bloco do estilo.css: "
             "Tamanduá duplicado. O hero mostra o mascote uma única vez, só pelo CSS."
         )
     # Contrato AB-03: exatamente 1 hero por página coberta.
-    heros = len(re.findall(r'class="hero[ "]', html_texto))
-    if heros != 1:
-        problemas.append(
-            f"{nome} tem {heros} seções hero; o contrato é exatamente 1 "
-            "(um segundo hero duplica o mascote)"
-        )
-    hero_boxes = html_texto.count('class="hero-box"')
-    if hero_boxes != 1:
-        problemas.append(
-            f"{nome} tem {hero_boxes} hero-box; o contrato é exatamente 1"
-        )
+    for classe in ("hero", "hero-box"):
+        if classes.total[classe] != 1:
+            problemas.append(f"{nome} tem {classes.total[classe]} {classe}, esperado 1")
     # Contrato AB-03: os assets do mascote só vivem no estilo.css.
     # Referência em HTML ou em JavaScript da página (inclusive a que
     # vira <img> depois do carregamento) duplica o mascote.
@@ -144,29 +151,26 @@ def problemas_visibilidade_css(raiz: pathlib.Path = RAIZ) -> list:
     texto = re.sub(r"/\*.*?\*/", "", texto, flags=re.DOTALL)
     for seletor, declaracoes in re.findall(r"([^{}]+)\{([^{}]*)\}", texto):
         sel = " ".join(seletor.split())
-        decl = declaracoes.replace(" ", "").lower()
-        esconde = (
-            "display:none" in decl
-            or "visibility:hidden" in decl
-            or "opacity:0" in decl
-            or "opacity:0;" in decl
-        )
-        if ".hero-box::after" in sel:
-            if esconde:
-                problemas.append(
-                    f"estilo.css esconde o mascote do hero: regra {sel!r} "
-                    "com display/visibility/opacity zerados"
-                )
-            if "background:none" in decl or "background:0" in decl:
-                problemas.append(
-                    f"estilo.css remove o fundo do mascote do hero: regra {sel!r}"
-                )
-        if ".brand::before" in sel and esconde:
-            if ":has(.hero .search)" not in sel:
-                problemas.append(
-                    f"estilo.css esconde o mascote da marca fora da exceção "
-                    f"intencional do hero com busca: regra {sel!r}"
-                )
+        hero = re.search(r"\.hero-box::?after\b", sel)
+        marca = re.search(r"\.brand::?before\b", sel)
+        if not (hero or marca):
+            continue
+        alvo = "do hero" if hero else "da marca"
+        excecao = "body:has(.hero .search) .top .brand::before"
+        for par in declaracoes.split(";"):
+            prop, _, valor = par.partition(":")
+            prop = prop.strip().lower()
+            valor = re.sub(r"\s*!\s*important\s*$", "", valor.strip().lower())
+            if sel == excecao and prop == "display" and valor == "none":
+                continue
+            if ((prop == "display" and valor == "none")
+                    or (prop == "visibility" and valor in ("hidden", "collapse"))
+                    or (prop == "content" and valor in ("none", "normal"))
+                    or (prop == "opacity" and re.fullmatch(r"0+(?:\.0+)?%?", valor))):
+                problemas.append(f"estilo.css esconde o mascote {alvo}: {sel} ({prop})")
+            esperado = "tamandua-busca.webp" if hero else "tamandua.webp"
+            if prop in ("background", "background-image") and esperado not in valor:
+                problemas.append(f"estilo.css troca o fundo do mascote {alvo}: {sel}")
     return problemas
 
 
