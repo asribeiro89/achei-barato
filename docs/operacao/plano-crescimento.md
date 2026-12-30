@@ -41,7 +41,17 @@ Verificar o perfil antes de seguir. Feita a verificação, seguir sem pedir auto
 - Menor de idade aparente.
 - Perfil estrangeiro sem relação com o Brasil.
 - Conta inativa há mais de 30 dias.
+- Volume de contas seguidas, sozinho, NÃO é motivo de descarte (ajuste de 30/12/2026): seguir de 1.000 a 3.000 contas é comum em perfil pessoal antigo e não indica troca de seguidores. Só descartar por volume quando houver sinal composto de troca de seguidores ou automação: seguindo mais de 5.000 contas JUNTO de outro sinal fraco (poucos posts, seguidores muito abaixo das seguidas, ou conta recente sem conteúdo próprio).
 Registrar quantas contas foram descartadas pelo filtro em cada rodada.
+
+## Recuperação do atraso da rotina de seguir (decisão de Anderson, 30/12/2026)
+- Meta acumulada da 1ª semana: 25 ações por dia desde 25/12/2026. Até o fim de 30/12/2026: meta acumulada de 150, executado 34 (25/12: 18, 26/12: 5, 27/12: 7, 28/12: 0, 29/12: 3, 30/12: 1), atraso de 116 ações. O que o bloco das 21h30 de 30/12 fizer abate do atraso.
+- Contagem dinâmica: cada bloco calcula a meta acumulada (25 por dia na 1ª semana; na 2ª semana a meta diária passa a 35 e a acumulada soma a nova meta por dia) menos o total de ações já registradas na planilha e nos arquivos de progresso do dia, e trabalha para zerar a diferença.
+- Teto de segurança durante a recuperação: o total do dia (meta diária mais parcela do atraso) fica limitado a 50 ações por dia, distribuídas nos 3 blocos (9h30, 14h30 e 21h30), com o ritmo seguro e as pausas já definidos. Parar no primeiro aviso ou limite do Instagram; havendo aviso, a recuperação pausa e vale a regra já existente de retomar no dia seguinte com metade do teto.
+- Quando o executado acumulado atingir a meta acumulada, a recuperação encerra automaticamente e a rotina volta ao ritmo normal da rampa, sem parcela extra. Registrar a cada bloco, no arquivo do dia e na planilha: meta acumulada, executado acumulado e atraso restante.
+
+## Decisão de 30/12/2026 — critério de volume no filtro de seguir
+Anderson autorizou remover o descarte automático de contas só por seguirem milhares de contas. Motivo: o critério não tinha base em dados nossos (essas contas nunca foram seguidas, então nunca houve medição de que retornam menos) e era o maior gargalo do funil da rotina — foi o motivo dominante das 33 descartadas de 29/12/2026 e de 3 das 8 de 30/12/2026, barrando justamente o público-alvo (perfis pessoais antigos acumulam muitas contas seguidas). No lugar, vale a regra combinada registrada no filtro acima. Todos os demais critérios do filtro seguem inalterados, assim como a meta da rampa e a regra na dúvida, não seguir.
 
 ## Ritmo seguro da rotina de seguir, ajustado em 24/12/2026
 - Rampa: até 25 contas por dia na primeira semana, até 35 na segunda e até 50 só a partir da terceira, se não houver bloqueio nem aviso do Instagram e o retorno de seguidores for positivo na revisão de segunda.

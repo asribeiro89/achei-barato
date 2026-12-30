@@ -53,6 +53,7 @@ Verificar o perfil antes de seguir. Feita a verificação, seguir sem pedir auto
 - Menor de idade aparente.
 - Perfil estrangeiro sem relação com o Brasil.
 - Conta inativa há mais de 30 dias.
+- Volume de contas seguidas, sozinho, NÃO é motivo de descarte (ajuste de 30/12/2026): seguir de 1.000 a 3.000 contas é comum em perfil pessoal antigo e não indica troca de seguidores. Só descartar por volume quando houver sinal composto de troca de seguidores ou automação: seguindo mais de 5.000 contas JUNTO de outro sinal fraco (poucos posts, seguidores muito abaixo das seguidas, ou conta recente sem conteúdo próprio).
 Registrar quantas contas foram descartadas pelo filtro em cada rodada.
 - Git em todos os repositórios: atualizar sempre que necessário sem consultar Anderson, incluindo commit, push, merge e deploy. Antes de mudança relevante, deixar rollback claro, branch, tag ou commit anterior identificado, para voltar se preciso.
 - Rota definida por Anderson em 24/12/2026: só a tarefa de seguir contas vai pelo app no celular em segundo plano, porque o follow pelo conector gera cartão de permissão sem permitir sempre. Todas as demais tarefas, publicações, métricas e registros, vão pelos conectores.
@@ -63,6 +64,7 @@ Registrar quantas contas foram descartadas pelo filtro em cada rodada.
 - Parar no primeiro aviso, limite ou verificação da plataforma e retomar no dia seguinte com metade do teto.
 - Se houver bloqueio de ação duas vezes, pausar a rotina por 7 dias e reavaliar.
 - Acompanhar a proporção seguidas e seguidores na revisão semanal. Se as seguidas passarem de 4 vezes os seguidores sem retorno, reduzir o teto pela metade.
+- Recuperação do atraso (decisão de Anderson, 30/12/2026): a meta é acumulada, 25 por dia desde 25/12/2026. Até o fim de 30/12/2026 eram 150 de meta acumulada e 34 executadas, atraso de 116 (o bloco das 21h30 de 30/12 abate do atraso). Cada bloco calcula a meta acumulada (na 2ª semana a meta diária passa a 35 e soma na acumulada) menos o total já registrado na planilha e nos arquivos de progresso, e trabalha para zerar a diferença. Teto de segurança na recuperação: total do dia limitado a 50 ações, nos 3 blocos (9h30, 14h30 e 21h30), ritmo seguro; parar no primeiro aviso ou limite do Instagram, e com aviso a recuperação pausa e vale a regra de retomar no dia seguinte com metade do teto. Zerado o atraso, a recuperação encerra automaticamente e volta o ritmo normal da rampa. Registrar a cada bloco: meta acumulada, executado acumulado e atraso restante.
 
 ## Vendas, objetivo definido por Anderson em 24/12/2026
 Leia `docs/operacao/plano-vendas.md`. Seguidor é meio, venda é fim.
