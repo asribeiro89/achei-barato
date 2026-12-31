@@ -80,3 +80,15 @@ Leia `docs/operacao/plano-vendas.md`. Seguidor é meio, venda é fim.
 - Stories e WhatsApp saem pelas tarefas diárias nos horários, com verificação no destino e registro na planilha após cada publicação.
 - Sem pacote aprovado da data, a janela produz normalmente seguindo este manual.
 - Automação diária não pode depender do celular, definido por Anderson em 24/12/2026. Publicações IG e FB, planilha, métricas, motor da vitrine e Git rodam por conectores e tarefas do Muse. Exceções temporárias registradas: seguir contas pelo app, porque o conector limita e gera cartão, e canal de WhatsApp, porque ainda não há conector de canal. Migrar cada exceção assim que houver rota sem celular e registrar a migração.
+
+## WhatsApp 18h30 — procedimento do display (correção de 31/12/2026)
+
+Causa provada na investigação de 31/12/2026 (daemon Celular MCP, APK 275): com as chamadas de display encadeadas, abrir o WhatsApp em segundo plano, navegar e ler a janela funcionam; mas, após uma pausa de ~75 s sem nenhuma chamada, a árvore de acessibilidade do display de fundo some e `ui`/`screen`/`tap`/`act` passam a falhar com erro de janela/leitura de forma persistente — repetir a mesma chamada não recupera, e o daemon, por decisão registrada no código dele, nunca relança um app cuja tarefa segue visível. Quem recupera é um novo `open` na mesma sessão. Foi esse o bloqueio de 29 e 30/12: a janela abria o WhatsApp e só depois preparava os passos, e as tentativas seguintes repetiam as chamadas que falhavam, sem reabrir.
+
+Regra da janela, a partir de 31/12/2026:
+
+- Deixar tudo pronto ANTES de abrir o WhatsApp: arte conferida, texto final, destino e planilha prontos. Nada de preparar passo no meio da navegação.
+- Executar a publicação inteira como UMA sequência encadeada de chamadas de display (modo `seq` do helper direto do WhatsApp), sem pausa maior que 60 s entre uma chamada e outra.
+- Em erro de janela/leitura, NÃO repetir `tap`/`ui`/`act` em loop: a recuperação é UM novo `open` do WhatsApp na mesma sessão e, em seguida, retomar a sequência encadeada do ponto conferido no destino.
+- Se o `open` também falhar ou o status mostrar o app pausado/em uso na tela principal, ceder sem disputar o aparelho, registrar o bloqueio na planilha e não iniciar nenhum envio — sem risco de duplicidade.
+- Conferir o canal no destino antes de publicar qualquer componente, como nas demais janelas: a peça do bebedouro e o texto da geladeira de 27/12 seguem pendentes de publicar uma única vez cada.
