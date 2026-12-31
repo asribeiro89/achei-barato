@@ -1,6 +1,6 @@
 {
- "atualizado_em": "2026-12-30",
- "nota": "Reverificação em 2026-12-30: 31 ofertas conferidas na página direta da Shopee (sem link comissionado); 3 preços mudaram e seguem abaixo do preço anterior (Tênis Olympikus 196,90, Smart TV TCL 75 2.801,55, Cafeteira cápsulas 419,96); 2 removidas por subirem acima do preço anterior sem queda real (Geladeira Consul 263L a 2.010,00 e Geladeira Consul 455L a 3.803,00); 29 mantidas com verificado_em 2026-12-30.",
+ "atualizado_em": "2026-12-31",
+ "nota": "Reverificação em 2026-12-31: 29 ofertas conferidas na página direta da Shopee (sem link comissionado), preço adotado o de outros métodos de pagamento (não o Pix); 1 preço mudou e segue abaixo do anterior (Chinelo Piccadilly 58,99); 2 removidas por não terem queda real (Tênis Meia Feminino a 65,00, acima do anterior 42,90; Tênis Vizzano a 129,90, igual ao anterior 129,90); 27 mantidas com verificado_em 2026-12-31.",
  "ofertas": [
   {
    "id": "18097379276",
@@ -9,8 +9,8 @@
    "preco": "79,90",
    "preco_anterior": "112,90",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh0hsyxe6y2oe6",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "18498028355",
@@ -19,8 +19,8 @@
    "preco": "134,99",
    "preco_anterior": "149,99",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820l6-mwvjls6czzsz6a",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "18675458838",
@@ -29,8 +29,8 @@
    "preco": "114,90",
    "preco_anterior": "119,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b4-munyvr5b4u0x86",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "18899868699",
@@ -39,8 +39,8 @@
    "preco": "152,91",
    "preco_anterior": "179,80",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820m7-mqlxg2gjvvgi02",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "19999723740",
@@ -49,8 +49,8 @@
    "preco": "259,90",
    "preco_anterior": "289,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8257u-muw5ifnvu0ax6c",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "21175431905",
@@ -59,8 +59,8 @@
    "preco": "109,90",
    "preco_anterior": "119,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b7-mudih3v3nmdkf1",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "21222815442",
@@ -69,18 +69,18 @@
    "preco": "59,90",
    "preco_anterior": "89,90",
    "imagem": "https://cf.shopee.com.br/file/e05f1437ba32bbf3dc5b73d82abd0a51",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "22195041792",
    "titulo": "Chinelo Piccadilly EVA Marshmallow C224 Casual Confortável Macia - Feminino",
    "categoria": "Calçados femininos",
-   "preco": "68,99",
+   "preco": "58,99",
    "preco_anterior": "99,99",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lg-mpwjo797zoxsd5",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "22293285845",
@@ -89,8 +89,8 @@
    "preco": "1.002,90",
    "preco_anterior": "1.023,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rd6h-m7l03ra34ljobb",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "22391025082",
@@ -99,18 +99,8 @@
    "preco": "67,89",
    "preco_anterior": "99,83",
    "imagem": "https://cf.shopee.com.br/file/cn-11134207-7qukw-lfuko6jhcbns57",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
-  },
-  {
-   "id": "22394397648",
-   "titulo": "Tenis Meia Feminino Calce Facil Leve e Flexível Uso Diário",
-   "categoria": "Calçados femininos",
-   "preco": "39,65",
-   "preco_anterior": "42,90",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-medm0np5ogsi41",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "22799496627",
@@ -119,8 +109,8 @@
    "preco": "1.955,44",
    "preco_anterior": "2.151,09",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823ps-moobpaxang995c",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "22998483115",
@@ -129,8 +119,8 @@
    "preco": "2.299,00",
    "preco_anterior": "2.399,00",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfhb-m9yituhhhbbl5e",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "23096230277",
@@ -139,8 +129,8 @@
    "preco": "479,00",
    "preco_anterior": "499,00",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7qvcv-lj1b2riinu812d",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "23298514609",
@@ -149,8 +139,8 @@
    "preco": "1.999,00",
    "preco_anterior": "2.049,00",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823oh-mozs6eyvisjy5b",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "23693140564",
@@ -159,8 +149,8 @@
    "preco": "901,90",
    "preco_anterior": "922,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdxf-lzftgrjfovhe9c",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "23997771773",
@@ -169,8 +159,8 @@
    "preco": "2.699,90",
    "preco_anterior": "2.803,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdxb-m0c40w4oy7em33",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "28958033374",
@@ -179,8 +169,8 @@
    "preco": "86,44",
    "preco_anterior": "88,20",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825a8-mqlit2myxx57be",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "28985655627",
@@ -189,8 +179,8 @@
    "preco": "118,76",
    "preco_anterior": "123,68",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfhb-m97odj4tqefld9",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "42570633260",
@@ -199,18 +189,8 @@
    "preco": "132,00",
    "preco_anterior": "139,90",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259t-meyphz3aisqtf0",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
-  },
-  {
-   "id": "43670760225",
-   "titulo": "Tênis Vizzano Feminino Casual Original",
-   "categoria": "Calçados femininos",
-   "preco": "129,88",
-   "preco_anterior": "129,90",
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820mc-mttmoip0893614",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "45457311183",
@@ -219,8 +199,8 @@
    "preco": "196,90",
    "preco_anterior": "224,90",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lg-mnzm3xugrzepd3",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "49651354061",
@@ -229,8 +209,8 @@
    "preco": "294,00",
    "preco_anterior": "310,17",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820m9-mto5s225sqv69e",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "58200404985",
@@ -239,8 +219,8 @@
    "preco": "66,99",
    "preco_anterior": "69,99",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-820nu-mneaim9zad4y9e",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "58223191529",
@@ -249,8 +229,8 @@
    "preco": "2.801,55",
    "preco_anterior": "3.007,98",
    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259a-mwsob96aopan3d",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "58257998192",
@@ -259,8 +239,8 @@
    "preco": "419,96",
    "preco_anterior": "419,99",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820mf-mwt6rqwh3fupd9",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "58269115230",
@@ -269,8 +249,8 @@
    "preco": "14,75",
    "preco_anterior": "14,92",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-820ld-mtmcvz7uowea0a",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "8339037168",
@@ -279,8 +259,8 @@
    "preco": "56,16",
    "preco_anterior": "59,90",
    "imagem": "https://cf.shopee.com.br/file/06483a6f8dec2cd0e3940eceb49a767f",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   },
   {
    "id": "9224973390",
@@ -289,8 +269,8 @@
    "preco": "132,90",
    "preco_anterior": "134,65",
    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lrxi7kbc0ld05a",
-   "verificado_em": "2026-12-30",
-   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-30"
+   "verificado_em": "2026-12-31",
+   "fonte": "Shopee (página direta do produto, sem link comissionado), reverificado em 2026-12-31"
   }
  ]
 }
