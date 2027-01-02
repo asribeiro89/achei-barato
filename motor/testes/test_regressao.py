@@ -17,6 +17,7 @@ import unittest
 MOTOR = pathlib.Path(__file__).resolve().parent.parent
 RAIZ = MOTOR.parent
 sys.path.insert(0, str(MOTOR))
+import gerar
 import validar_ofertas
 import validar_tamandua
 
@@ -196,6 +197,32 @@ class TestAB04HtmlDeterministico(unittest.TestCase):
             "baixou-hoje.html versionado diverge do gerado a partir de "
             "motor/ofertas.json: regenere com motor/gerar.py e versione os dois",
         )
+
+
+class TestPaginaDoProduto(unittest.TestCase):
+    def test_preco_da_pagina_igual_ao_da_vitrine(self):
+        for o in DADOS["ofertas"]:
+            with self.subTest(id=o["id"]):
+                pagina = (RAIZ / "p" / f"{o['id']}.html").read_text(encoding="utf-8")
+                self.assertTrue(
+                    gerar.pagina_produto(pagina, o) == pagina,
+                    f"p/{o['id']}.html com preço diferente da vitrine: "
+                    "rode motor/gerar.py e versione a página junto",
+                )
+
+    def test_preco_novo_troca_so_o_produto(self):
+        o = {**DADOS["ofertas"][0], "preco": "1.234,56", "preco_anterior": "2.000,00",
+             "verificado_em": "2027-02-03"}
+        antes = (RAIZ / "p" / f"{o['id']}.html").read_text(encoding="utf-8")
+        depois = gerar.pagina_produto(antes, o)
+        self.assertEqual(depois.count("1.234,56"), 4)
+        self.assertEqual(depois.count("03/02/2027"), 3)
+        self.assertEqual(antes.split("Veja também")[1], depois.split("Veja também")[1])
+        self.assertEqual(gerar.pagina_produto(depois, o), depois)
+
+    def test_titulo_sem_escape_duplo(self):
+        o = {**DADOS["ofertas"][0], "titulo": "TV 75&quot; Lava &amp; Seca <b>"}
+        self.assertIn("TV 75&quot; Lava &amp; Seca &lt;b&gt;", gerar.card(o))
 
 
 class TestAB02WorkflowBloqueante(unittest.TestCase):

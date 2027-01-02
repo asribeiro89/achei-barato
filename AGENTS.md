@@ -11,7 +11,9 @@ a fonte das ofertas e o gerador vivem em `motor/`.
 - `motor/ofertas.json` — fonte versionada das ofertas do dia.
 - `motor/verificacoes.json` — registro de verificação: preço em
   centavos, preço anterior, `verificado_em` e fonte de cada oferta.
-- `motor/gerar.py` — regenera `baixou-hoje.html` a partir do JSON.
+- `motor/gerar.py` — regenera `baixou-hoje.html` a partir do JSON e
+  acerta `p/<id>.html` da oferta quando o preço mudou. Versione as
+  páginas que ele listar na mesma PR: o CI barra se faltar.
 - `motor/validar_ofertas.py` — trava AB-01: preço só publica
   vinculado a fonte + verificação fresca + registro; "queda" só com
   queda real.
