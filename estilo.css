@@ -95,6 +95,8 @@ gap:32px;padding:28px 32px;margin:8px 0 28px;align-items:start}
 padding:8px 12px;margin:0 0 12px}
 .seen{color:var(--ink);font-size:.84rem;font-weight:600;margin:0 0 4px}
 .facts{margin:0;padding:0 0 0 18px;color:var(--muted);font-size:.82rem;line-height:1.4}
+/* shortcut: esconde "Preço monitorado diariamente" (falso desde 20/12/2026); tirar quando o motor reverificar todas as páginas. */
+.facts li:last-child{display:none}
 .buy{display:inline-flex;align-items:center;justify-content:center;min-height:50px;
 width:100%;background:var(--buy);color:#fff;font-weight:800;font-size:1.1rem;
 padding:13px 28px;border-radius:10px;text-decoration:none;

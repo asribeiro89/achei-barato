@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Achei motor reconstruído: gera baixou-hoje.html a partir de motor/ofertas.json.
+"""Achei motor reconstruído: gera baixou-hoje.html a partir de motor/ofertas.json
+e acerta p/<id>.html das ofertas do dia quando o preço mudou.
 
 Uso: python3 motor/gerar.py [--out DIR]
 Alimentação: editar motor/ofertas.json com ofertas verificadas no dia
@@ -18,6 +19,7 @@ da raiz (o CI usa para comparar byte a byte com o HTML versionado).
 import argparse
 import html
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -70,10 +72,33 @@ def card(o: dict) -> str:
         f'loading="lazy" decoding="async" onerror="this.dataset.err=1">'
         f'{preco_tag(o["preco"])}</span>'
         f'<span class="card-body"><span class="cat">{html.escape(o["categoria"])}</span>'
-        f'<span class="t">{html.escape(o["titulo"])}</span>'
+        f'<span class="t">{html.escape(html.unescape(o["titulo"]))}</span>'
         f"{queda}"
         f'<span class="card-cta">Ver preço conferido</span></span></a></li>'
     )
+
+
+def pagina_produto(pagina: str, o: dict) -> str:
+    """p/<id>.html com o preço e a data da vitrine; igual se o preço já é o mesmo."""
+    preco = o["preco"]
+    caixa = (
+        f'<div class="price-box">{preco_tag(preco)}'
+        f'<p class="drop">Baixou de R$ {o["preco_anterior"]}</p></div>'
+    )
+    if caixa in pagina:
+        return pagina
+    ano, mes, dia = o["verificado_em"][:10].split("-")
+    data = f"{dia}/{mes}/{ano}"
+    for padrao, novo, vezes in (
+        (r'(por R\$ )[\d.,]+( na Shopee\. Preço conferido em )[\d/: ]+(?= pelo)', rf"\g<1>{preco}\g<2>{data}", 2),
+        (r'<div class="price-box">.*?</div>', caixa, 1),
+        (r'(class="seen">Preço visto em )[^.]+', rf"\g<1>{data}", 1),
+        (r"(<span>Preço conferido</span><strong>R\$ )[^<]+", rf"\g<1>{preco}", 1),
+    ):
+        pagina, trocas = re.subn(padrao, novo, pagina)
+        if trocas != vezes:
+            raise SystemExit(f"ERRO: p/{o['id']}.html fora do formato esperado ({padrao}).")
+    return pagina
 
 
 def main() -> None:
@@ -102,9 +127,19 @@ def main() -> None:
     # Trava do mascote, parte 2: a página gerada precisa referenciar o
     # estilo.css com marca/hero. Só escreve depois de validar.
     validar_tamandua.exigir(RAIZ, pagina_gerada=pagina)
-    destino = (args.out or RAIZ) / "baixou-hoje.html"
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(pagina, encoding="utf-8")
+    produtos = {}
+    for o in ofertas:
+        nome = f"p/{o['id']}.html"
+        atual = (RAIZ / nome).read_text(encoding="utf-8")
+        nova = pagina_produto(atual, o)
+        if nova != atual:
+            produtos[nome] = nova
+    saida = args.out or RAIZ
+    (saida / "p").mkdir(parents=True, exist_ok=True)
+    (saida / "baixou-hoje.html").write_text(pagina, encoding="utf-8")
+    for nome, nova in produtos.items():
+        (saida / nome).write_text(nova, encoding="utf-8")
+        print(f"{nome}: preço mudou, versione junto")
     print(f"baixou-hoje.html gerado com {len(ofertas)} ofertas, atualizado_em={atualizado}")
 
 
